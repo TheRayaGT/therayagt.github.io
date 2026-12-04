@@ -105,6 +105,7 @@ h2 { font-weight: 400; font-size: 23px; line-height: 1.25; margin: 0; }
 .chart .tick { position: absolute; left: 8%; right: 8%; height: 2px; margin-bottom: -1px; background: var(--torch); }
 .chart .n { position: absolute; top: calc(100% + 6px); left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ink-3); }
 .chart .col.sel .n { color: var(--ink); }
+.chart.dense .col:not(.sel):not(.lbl) .n { visibility: hidden; }
 .chart .val { position: absolute; left: -20px; right: -20px; text-align: center; font-size: 14px; display: none; }
 .chart .col.sel .val, .chart .col:hover .val { display: block; }
 .chart .cols:has(.col:hover) .col.sel:not(:hover) .val { display: none; }
@@ -175,9 +176,20 @@ h2 { font-weight: 400; font-size: 23px; line-height: 1.25; margin: 0; }
     <div class="models">
       <div class="group" role="group" aria-label="Model">
         <span class="label">Model</span>
-        <button class="btn" data-model="c2"><span>Bridge, <span class="v">c</span> = 2</span></button>
-        <button class="btn" data-model="c3"><span>Bridge, <span class="v">c</span> = 3</span></button>
+        <button class="btn" data-model="bridge"><span>Bridge</span></button>
         <button class="btn" data-model="star"><span>Star graph</span></button>
+      </div>
+      <div class="group" id="cgroup" role="group" aria-label="Bridge capacity">
+        <span class="label">Capacity <span class="v">c</span></span>
+        <button class="btn square" data-c="2" aria-label="Capacity 2">2</button>
+        <button class="btn square" data-c="3" aria-label="Capacity 3">3</button>
+        <button class="btn square" data-c="4" aria-label="Capacity 4">4</button>
+        <button class="btn square" data-c="5" aria-label="Capacity 5">5</button>
+        <button class="btn square" data-c="6" aria-label="Capacity 6">6</button>
+        <button class="btn square" data-c="7" aria-label="Capacity 7">7</button>
+        <button class="btn square" data-c="8" aria-label="Capacity 8">8</button>
+        <button class="btn square" data-c="9" aria-label="Capacity 9">9</button>
+        <button class="btn square" data-c="10" aria-label="Capacity 10">10</button>
       </div>
       <div class="group" id="kgroup" role="group" aria-label="Number of leaves" hidden>
         <span class="label">Leaves</span>
@@ -657,8 +669,9 @@ const HAIRS = ['#2A1A12', '#5C3A1E', '#B8772F', '#191922', '#D8C8A6'];
 const HEADS = [['.HHH.', '.HSE.', '.SSS.'], ['.HHH.', 'HHSE.', 'HSSS.'], ['.CCCC', '.HSE.', '.SSS.']];
 const BODY = ['TTTTt', 'TTTTt', 'STTtS', '.TTt.', '.PPP.'];
 const LEGS = [['.P.P.', '.P.P.', '.B.B.'], ['.P.P.', 'P...P', 'B...B'], ['.PP..', '.PP..', '.BB..']];
+const NMAX = 40, CMAX = 10;   // largest n and largest bridge capacity offered
 const LOOK = [];
-for (let p = 1; p <= 25; p++) {
+for (let p = 1; p <= NMAX; p++) {
   const T = rgb(SHIRTS[(p * 5) % 7]);
   LOOK[p] = {
     T, t: mix(T, [0, 0, 0], 0.72), S: rgb(SKINS[(p * 3) % 4]), H: rgb(HAIRS[(p * 7) % 5]),
@@ -681,12 +694,14 @@ function pixperson(P, x, y, p, face, frame) {
 //  Bridge scenes (c = 2, 3). Pixels; the banks widen with n.
 // =====================================================================
 const DECK = 17, ON_DECK = 22, ON_BANK = 21;
-function makeGeom(n) {
-  const BW = 6 * Math.max(n, 10) + 14, GAP = 50, XR = BW + GAP;
+function makeGeom(n, c) {
+  // a group of c walks GS apart; the deck (GAP + 8 wide) must hold it with room to move
+  const PS = n > 25 ? 5 : 6;   // spacing of people waiting on a bank: shoulder to shoulder for big n
+  const BW = PS * Math.max(n, 10) + 14, GAP = Math.max(50, GS * (c - 1) + 26), XR = BW + GAP;
   return {
-    n, BW, GAP, XR, W: 2 * BW + GAP, H: 66, xb0: BW - 4, xb1: XR + 4,
+    n, PS, BW, GAP, XR, W: 2 * BW + GAP, H: 66, xb0: BW - 4, xb1: XR + 4,
     spot: [BW - 10, XR + 6],                       // where the torch is planted on each bank
-    slot: (p, side) => (side === 0 ? BW - 11 - 6 * p : XR + 6 + 6 * p),
+    slot: (p, side) => (side === 0 ? BW - 11 - PS * p : XR + 6 + PS * p),
   };
 }
 // feet height of someone at x near a bridge whose deck runs x0..x1 in a row based at `base`
@@ -926,8 +941,50 @@ function starSceneAt(G, tl, tau) {
 // =====================================================================
 //  Closed forms
 // =====================================================================
+// n = kc + r with 1 <= r <= c (so r = c, not 0, when c divides n), d = c - r, p = k mod 2
+function divide(c, n) {
+  const k = Math.floor((n - 1) / c), r = n - k * c;
+  return { k, r, d: c - r, p: k % 2 };
+}
+// the correction C_c(p, d) of the theorem for c >= 4: -min(d+p+2, 6) - [d+p >= 6], with four exceptions
+const C_EXC = { '4,0,0': -1, '4,1,0': -2, '4,1,1': -3, '5,1,0': -2 };
+function corr(c, p, d) {
+  const e = C_EXC[`${c},${p},${d}`];
+  if (e !== undefined) return e;
+  const t = d + p;
+  return -Math.min(t + 2, 6) - (t >= 6 ? 1 : 0);
+}
+// exact least time for every n: T = n if n <= c, else the minimum of
+// F(m,b) = (m+1)n - cm(m+1)/2 + H_{min(b,c-1)}(J) + g_b(m-J) over 2 <= b <= c, 0 <= J = b + mc - n <= m
+function leastTime(c, n) {
+  if (n <= c) return n;
+  const H = (B, J) => {
+    let s = 0, t = 0;
+    for (let v = 2; t < J; v++) { const take = Math.min(Math.min(B, v - 1), J - t); s += take * v; t += take; }
+    return s;
+  };
+  let best = Infinity;
+  for (let m = 1; m <= n; m++) {
+    for (let b = 2; b <= c; b++) {
+      const J = b + m * c - n;
+      if (J < 0 || J > m) continue;
+      const a = m - J, extra = b === 2 ? 5 * a : Math.ceil(9 * a / 2);
+      best = Math.min(best, (m + 1) * n - (c * m * (m + 1)) / 2 + H(Math.min(b, c - 1), J) + extra);
+    }
+  }
+  return best;
+}
+const signed = (x) => (x < 0 ? `-${-x}` : `+${x}`);
 function closedForm(c, n) {
   const odd = n % 2 === 1;
+  if (c >= 4) {
+    const { k, r, d, p } = divide(c, n), C = corr(c, p, d), g = Math.ceil(9 * k / 2);
+    const value = (k + 1) * n - (c * k * (k + 1)) / 2 + g + C;
+    return {
+      value, k, r, d, p, C, from: 5 * c - 5,
+      tex: `T_{${c}}\\left(${n}\\right)=${k + 1}\\cdot ${n}-\\frac{${c}\\cdot ${k}\\cdot ${k + 1}}{2}+\\left\\lceil\\frac{9\\cdot ${k}}{2}\\right\\rceil${signed(C)}`,
+    };
+  }
   if (c === 2) {
     const num = 2 * n * n + 24 * n - 40 + (odd ? -2 : 0);
     return { value: num / 8, tex: `T(${n})=\\frac{${n * n}}{4}+${3 * n}-5${odd ? '-\\frac{1}{4}' : ''}` };
@@ -952,8 +1009,15 @@ function tex(s, display = false) {
 // =====================================================================
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cache = { 2: [], 3: [] };
-const schedule = (n, c) => cache[c][n] || (cache[c][n] = optimalSchedule(n, c));
+const cache = {};
+function schedule(n, c) {
+  const row = cache[c] || (cache[c] = []);
+  if (!row[n]) {
+    row[n] = optimalSchedule(n, c);
+    if (row[n].total !== leastTime(c, n)) console.warn(`schedule for n=${n}, c=${c} takes ${row[n].total}, least time is ${leastTime(c, n)}`);
+  }
+  return row[n];
+}
 
 // mode: 'bridge' (capacity c) or 'star' (k leaves)
 const st = { mode: 'bridge', c: 3, k: 3, n: 12, speed: 1, playing: false, tau: 0, dragging: false };
@@ -978,7 +1042,7 @@ function setSchedule() {
     tl = buildStarTimeline(plan, G);
   } else {
     sched = schedule(st.n, st.c);
-    G = makeGeom(st.n);
+    G = makeGeom(st.n, st.c);
     layers = buildBridgeLayers(G);
     tl = buildBridgeTimeline(sched, G);
   }
@@ -995,7 +1059,7 @@ function setSchedule() {
   $('tot').textContent = tl.clockTotal;
   $('nval').innerHTML = `<span class="v">n</span> = ${st.n}`;
   $('nminus').disabled = st.n <= 2;
-  $('nplus').disabled = st.n >= 25;
+  $('nplus').disabled = st.n >= NMAX;
   $('prev').textContent = `Previous ${unit()}`;
   $('next').textContent = `Next ${unit()}`;
   stripEl.setAttribute('aria-valuemax', String(tl.clockTotal));
@@ -1058,7 +1122,7 @@ function draw(tau, ta) {
   // vector labels on top of the pixels, like the figure
   const X = (x) => ox + x * S, Y = (y) => oy + (G.H - y) * S;
   const lab = Math.round(Math.max(10 * dpr, Math.min(16 * dpr, 4.2 * S)));
-  const crowded = (6 * S) / dpr < 11;   // too narrow to number everyone: number only those on the move
+  const crowded = ((G.PS || 6) * S) / dpr < 11;   // too narrow to number everyone: number only those on the move
   ctx.font = `${lab}px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
@@ -1091,7 +1155,18 @@ function bridgeOverlay(sc, X, Y) {
   ctx.fill();
   const big = Math.round(Math.max(15 * dpr, Math.min(25 * dpr, 5.4 * S)));
   ctx.font = `${big}px ${FONT}`;
-  ctx.fillText(`{${tr.who.join(', ')}}`, (xa + xb) / 2, ay - Math.max(8 * dpr, 2.4 * S));
+  ctx.fillText(`{${runs(tr.who)}}`, (xa + xb) / 2, Math.max(ay - Math.max(8 * dpr, 2.4 * S), big * 0.92));
+}
+// 1, 2, 10, 11, 12, 13 -> "1, 2, 10–13" (runs of three or more are shortened)
+function runs(who) {
+  const out = [];
+  for (let i = 0; i < who.length; ) {
+    let j = i;
+    while (j + 1 < who.length && who[j + 1] === who[j] + 1) j++;
+    if (j - i >= 2) out.push(`${who[i]}–${who[j]}`); else for (let q = i; q <= j; q++) out.push(String(who[q]));
+    i = j + 1;
+  }
+  return out.join(', ');
 }
 // vertex names written on the earth, and how many torches stand at each spot
 function starOverlay(sc, X, Y, lab) {
@@ -1191,10 +1266,11 @@ function showRow(el) {
 let colEls = [];
 function chartData() {
   const data = [];
-  for (let n = 2; n <= 25; n++) {
+  // bars use the exact least time (equal to what the search finds), so the chart is instant for every c
+  for (let n = 2; n <= NMAX; n++) {
     data.push(isStar()
       ? { n, opt: starPlan(n, st.k).total, f: starBound(n, st.k).value }
-      : { n, opt: schedule(n, st.c).total, f: closedForm(st.c, n).value });
+      : { n, opt: leastTime(st.c, n), f: closedForm(st.c, n).value });
   }
   return data;
 }
@@ -1203,7 +1279,7 @@ function buildChart() {
   chart.innerHTML = '';
   const data = chartData();
   const vmax = Math.max(...data.map((d) => Math.max(d.opt, d.f)));
-  const step = [10, 20, 25, 50, 100].find((x) => vmax / x <= 5);
+  const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find((x) => vmax / x <= 5);
   const top = Math.ceil(vmax / step) * step;
   for (let v = 0; v <= top; v += step) {
     const gl = document.createElement('div');
@@ -1215,10 +1291,11 @@ function buildChart() {
   const cols = document.createElement('div');
   cols.className = 'cols';
   cols.style.gridTemplateColumns = `repeat(${data.length}, 1fr)`;
+  chart.classList.toggle('dense', data.length > 26);
   colEls = data.map((d) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'col';
+    b.className = 'col' + (d.n === 2 || d.n % 5 === 0 ? ' lbl' : '');
     const fNote = d.f === d.opt ? 'the closed form agrees' : `the closed form gives ${fmt(d.f)}`;
     b.setAttribute('aria-label', `n = ${d.n}: least time ${d.opt} minutes; ${fNote}.`);
     b.title = `n = ${d.n}: ${d.opt} minutes` + (d.f === d.opt ? '' : `; formula ${fmt(d.f)}`);
@@ -1239,6 +1316,7 @@ function markChart() { colEls.forEach((el, i) => el.classList.toggle('sel', i + 
 function buildFormula() {
   if (isStar()) return buildStarFormula();
   const n = st.n, c = st.c, cf = closedForm(c, n), ok = cf.value === sched.total;
+  if (c >= 4) return buildGeneralFormula(cf);
   let law;
   if (c === 2) {
     law = `<div class="tex-display">${tex('T(n)=\\frac{n^2}{4}+3n-5+\\frac{(-1)^n-1}{8}', true)}</div>` +
@@ -1262,6 +1340,37 @@ function buildFormula() {
     h += `<p>Person 1 crosses <strong>${sched.p1}</strong> times. In a schedule of minimum total time the fastest person must cross at least ${tex('2\\lceil n/2\\rceil-1')} ${tex('=' + least)} times, so this one is as economical as possible.</p>`;
   } else {
     h += `<p>Person 1 crosses <strong>${sched.p1}</strong> times. Persons 1, 2 and 3 take turns bringing the torch back, so each slow group of three needs only one return trip.</p>`;
+  }
+  $('formula').innerHTML = h;
+}
+// c >= 4: the theorem with its correction, and the value at the chosen n
+function buildGeneralFormula(cf) {
+  const n = st.n, c = st.c, from = 5 * c - 5, rec = 7 * c - 5;
+  let law = `<div class="tex-display">${tex(`T_{${c}}\\left(n\\right)=\\left(k+1\\right)n-\\frac{${c}k\\left(k+1\\right)}{2}+\\left\\lceil\\frac{9k}{2}\\right\\rceil+C_{${c}}\\left(p,d\\right)`, true)}</div>` +
+    `<p>for every ${tex(`n\\ge ${from}`)}, where ${tex(`n=${c}k+r`)} with ${tex(`1\\le r\\le ${c}`)}, ${tex(`d=${c}-r`)} and ${tex('p=k\\bmod 2')}. ` +
+    `The correction is ${tex('C_c\\left(p,d\\right)=-\\min\\left\\{d+p+2,6\\right\\}-\\left[d+p\\ge 6\\right]')}`;
+  if (c === 4) law += `, except ${tex('C_4\\left(0,0\\right)=-1')}, ${tex('C_4\\left(1,0\\right)=-2')} and ${tex('C_4\\left(1,1\\right)=-3')}; equivalently ${tex('T_4\\left(n\\right)=\\left\\lceil\\frac{n^2+13n-50}{8}\\right\\rceil')} for ${tex('n\\ge 15')}`;
+  if (c === 5) law += `, except ${tex('C_5\\left(1,0\\right)=-2')}`;
+  law += `. From ${tex(`n=${rec}`)} on, ${tex(`T_{${c}}\\left(n\\right)=T_{${c}}\\left(n-${2 * c}\\right)+2n${9 - c === 0 ? '' : signed(9 - c)}`)}.`;
+  if (from > NMAX) law += ` For ${tex(`c=${c}`)} the formula starts beyond the ${tex(`n\\le ${NMAX}`)} shown here; below ${tex(`n=${from}`)} it is a lower bound.`;
+  law += '</p>';
+  $('law').innerHTML = law;
+
+  const { k, r, d, p, C } = cf;
+  let h = `<h2>The closed form at <span class="v">n</span> = ${n}</h2>`;
+  h += `<div class="tex-display">${tex(`${n}=${k}\\cdot ${c}+${r},\\quad k=${k},\\quad r=${r},\\quad d=${d},\\quad p=${p},\\quad C_{${c}}\\left(${p},${d}\\right)=${C}`, true)}</div>`;
+  h += `<div class="tex-display">${tex(cf.tex + '=' + fmt(cf.value), true)}</div>`;
+  if (n >= from) {
+    h += `<p class="check">The schedule shown takes ${sched.total} minutes, the value of the formula.</p>`;
+  } else if (n > c) {
+    h += `<p class="check">Here ${tex(`n<${from}`)}, below the formula’s range, where it is only a lower bound: it gives ${fmt(cf.value)}, and no schedule beats ${sched.total} minutes.</p>`;
+  } else {
+    h += `<p class="check">Here ${tex(`n\\le c`)}, so everyone crosses together in ${n} minutes.</p>`;
+  }
+  if (n > c) {
+    const back = [...new Set(sched.trips.filter((x) => x.dir < 0).flatMap((x) => x.who))].sort((a, b) => a - b);
+    const fwd = sched.trips.filter((x) => x.dir > 0), full = fwd.filter((x) => x.who.length === c).length;
+    h += `<p>Person 1 crosses <strong>${sched.p1}</strong> times. Only ${back.length === 1 ? 'person' : 'persons'} ${back.join(', ').replace(/, (\d+)$/, ' and $1')} ever bring${back.length === 1 ? 's' : ''} the torch back, and ${full} of the ${fwd.length} forward trips are full, with ${c} people on the bridge.</p>`;
   }
   $('formula').innerHTML = h;
 }
@@ -1320,23 +1429,26 @@ function syncSpeed() {
   document.querySelectorAll('[data-speed]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === st.speed)));
 }
 function syncModel() {
-  const key = isStar() ? 'star' : `c${st.c}`;
-  document.querySelectorAll('[data-model]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.model === key)));
+  document.querySelectorAll('[data-model]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.model === st.mode)));
+  document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === st.c)));
   document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === st.k)));
   $('kgroup').hidden = !isStar();
+  $('cgroup').hidden = isStar();
   syncLede();
 }
 
 function setN(n) {
-  n = Math.max(2, Math.min(25, n));
+  n = Math.max(2, Math.min(NMAX, n));
   if (n === st.n) { st.tau = 0; st.playing = !reduced; syncPlay(); return; }
   st.n = n;
   setSchedule();
   st.playing = !reduced;
   syncPlay();
 }
+// key: 'bridge', 'star', or 'c2' ... 'c10' (bridge with that capacity)
 function setModel(key) {
-  const mode = key === 'star' ? 'star' : 'bridge', c = key === 'c2' ? 2 : key === 'c3' ? 3 : st.c;
+  const mode = key === 'star' ? 'star' : 'bridge';
+  const c = /^c\d+$/.test(key) ? Math.max(2, Math.min(CMAX, Number(key.slice(1)))) : st.c;
   if (mode === st.mode && c === st.c) return;
   st.mode = mode; st.c = c;
   syncModel();
@@ -1365,6 +1477,7 @@ function step(dirn) {
 // ---------- events ----------
 document.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => setModel(b.dataset.model)));
 document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => setK(Number(b.dataset.k))));
+document.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => setModel('c' + b.dataset.c)));
 document.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => { st.speed = Number(b.dataset.speed); syncSpeed(); }));
 $('play').addEventListener('click', () => {
   if (!st.playing && st.tau >= tl.total) st.tau = 0;
@@ -1436,7 +1549,7 @@ else init();
 // expose a little for testing from the console
 window.__bridge = {
   st, get tl() { return tl; }, get sched() { return sched; }, get plan() { return plan; }, get G() { return G; },
-  setN, setModel, setK, setC: (c) => setModel('c' + c),
+  setN, setModel, setK, setC: (c) => setModel('c' + c), leastTime, closedForm,
   sceneAt: (tau) => (isStar() ? starSceneAt(G, tl, tau) : bridgeSceneAt(G, tl, tau)),
 };
 })();
