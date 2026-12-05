@@ -13,28 +13,24 @@
 <link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ECE8DF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 /* ==========================================================================
-   Thang Pang Ern — "Critical line"
-   One hairline runs down the page like Re(s) = 1/2. Labels sit to its left,
-   content to its right. On load the line draws itself from top to bottom
-   and each row fades in as the line reaches it.
+   Thang Pang Ern
+   Labels sit in a narrow column on the left, content to their right.
+   Times New Roman, black on white, links blue.
    ========================================================================== */
 
 :root {
-  --paper:  #ECE8DF;
-  --ink:    #15181F;
-  --muted:  #5F616B;
-  --line:   #BDB7AA;
-  --accent: #B5651D;
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000; /* secondary text: black too; put a grey here to soften it */
+  --line:   #C4C4C4; /* hairline borders */
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
 
   --label: 9rem;
-  --gap:   2.5rem;
-  --ease:  cubic-bezier(.2, .7, .2, 1);
+  --gap:   2.5rem; /* space between the left column and the content */
 }
 
 * { box-sizing: border-box; }
@@ -45,22 +41,22 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Geist, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
-  text-decoration-color: rgba(21, 24, 31, .3);
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
 }
-a:hover { color: #000; text-decoration-color: var(--ink); }
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
@@ -68,9 +64,9 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 }
 .skip:focus { left: .5rem; top: .5rem; }
 
-/* --- the line ------------------------------------------------------------ */
+/* --- layout -------------------------------------------------------------- */
 
-.page { max-width: 62rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
+.page { max-width: 59.5rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
 
 .row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
 
@@ -78,26 +74,18 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   flex: 0 0 var(--label);
   margin: 0;
   text-align: right;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 400;
   color: var(--muted);
 }
 
 .body {
-  position: relative;
   flex: 999 1 20rem;
   min-width: 0;
   margin: 0;
-  padding: 0 0 3.5rem var(--gap);
+  padding: 0 0 3.5rem;
 }
 .body.tight { padding-bottom: 2.25rem; }
-
-.body::before {
-  content: "";
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
 
 /* --- navigation ---------------------------------------------------------- */
 
@@ -106,30 +94,33 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   font-size: .9375rem;
   padding-bottom: 5rem;
 }
-.nav a { padding: .7rem 0; color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current="page"] {
-  color: var(--ink);
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
 }
 
-/* --- page title ---------------------------------------------------------- */
+/* --- page title: centred across both columns ----------------------------- */
 
-.hero { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 4rem; }
-
-.zero {
-  position: absolute; left: -3px;
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
+.hero {
+  flex-basis: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+  padding-bottom: 4rem;
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 
 .lede { margin: .5rem 0 0; max-width: 34rem; text-wrap: pretty; }
@@ -141,55 +132,19 @@ h1 {
 .foot { font-size: .875rem; color: var(--muted); padding-bottom: 3rem; }
 
 /* label offsets so each label sits level with the first line beside it */
-.label.at-nav   { padding-top: .7rem; }
-.label.at-text  { padding-top: .1rem; }
-.label.at-links { padding-top: .75rem; }
-.label.at-row   { padding-top: .6rem; }
+.label.at-text  { padding-top: .25rem; }
 
 /* --- bibliography -------------------------------------------------------- */
 
-.books { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.books { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 2rem; }
 .books li { display: flex; gap: .9rem; }
+/* covers load from each publisher's site (Open Library for the AMS title) */
+.books .cover { flex: 0 0 5.5rem; align-self: flex-start; margin: .35rem .35rem 0 0; line-height: 0; }
+.books .cover img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
 .books .n { flex: 0 0 1.25rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .books .ref { flex: 1 1 auto; min-width: 0; }
 .cite { margin: 0; text-wrap: pretty; }
 .gloss { margin: .4rem 0 0; font-size: .9375rem; color: var(--muted); max-width: 38rem; text-wrap: pretty; }
-
-
-/* --- entrance animation ---------------------------------------------------
-   Each .row carries --t (when the line reaches it) and --d (how long the
-   line takes to cross it), so the segments join into one continuous stroke.
-   ------------------------------------------------------------------------ */
-
-@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
-@keyframes zero {
-  0%   { opacity: 0; transform: scale(0); }
-  55%  { opacity: 1; transform: scale(1.9); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.body::before {
-  transform-origin: top;
-  animation: draw var(--d, .3s) linear both;
-  animation-delay: var(--t, 0s);
-}
-
-.label { animation: fade .8s ease-out both; animation-delay: calc(var(--t, 0s) + .15s); }
-
-.body > * { animation: rise .8s var(--ease) both; animation-delay: calc(var(--t, 0s) + .08s); }
-.body > :nth-child(2) { animation-delay: calc(var(--t, 0s) + .16s); }
-.body > :nth-child(3) { animation-delay: calc(var(--t, 0s) + .24s); }
-.body > :nth-child(4) { animation-delay: calc(var(--t, 0s) + .32s); }
-
-.hero > .zero  { animation: zero .55s var(--ease) both; }
-.hero > h1     { animation-delay: calc(var(--t, 0s) + .1s); }
-.hero > .lede  { animation-delay: calc(var(--t, 0s) + .22s); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-}
 
 /* --- phones -------------------------------------------------------------- */
 
@@ -198,6 +153,7 @@ h1 {
   .label { flex-basis: 100%; text-align: left; padding: 0 0 .5rem !important; }
   .label:empty { display: none; }
   .nav { padding-bottom: 3rem; }
+  .books .cover { flex-basis: 4rem; }
 }
 </style>
 </head>
@@ -206,8 +162,8 @@ h1 {
 
 <div class="page">
 
-  <div class="row" style="--t: 0s; --d: .18s">
-    <p class="label at-nav">Re(s) = ½</p>
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
     <nav class="body nav" aria-label="Site">
       <a href="/">About</a>
       <a href="/creatives">Creatives</a>
@@ -218,53 +174,54 @@ h1 {
 
   <main id="main">
 
-    <div class="row" style="--t: .18s; --d: .35s">
-      <div class="label" aria-hidden="true"></div>
+    <div class="row">
       <header class="body hero">
-        <span class="zero" style="top: 18px; animation-delay: .25s" aria-hidden="true"></span>
-        <span class="zero" style="top: 114px; animation-delay: .38s" aria-hidden="true"></span>
-        <span class="zero" style="top: 170px; animation-delay: .46s" aria-hidden="true"></span>
         <h1>Book Recommendations</h1>
         <p class="lede">Five texts from a home library of over 200 books, mostly mathematics. I&rsquo;m a big fan of Springer.</p>
       </header>
     </div>
 
-    <section class="row" style="--t: .53s; --d: .7s" aria-labelledby="h-reading">
+    <section class="row" aria-labelledby="h-reading">
       <h2 class="label at-text" id="h-reading">Reading</h2>
       <div class="body">
         <p class="intro">The books that have helped me most so far, with a note on each.</p>
         <ol class="books">
           <li>
             <span class="n">1.</span>
+            <a class="cover" href="https://link.springer.com/book/10.1007/978-3-030-87174-1" tabindex="-1" aria-hidden="true"><img src="https://media.springernature.com/w316/springer-static/cover/book/978-3-030-87174-1.jpg" alt="" width="316" height="477" loading="lazy"></a>
             <div class="ref">
-              <p class="cite">Chiossi, S. G. (2021). <i>Essential Mathematics for Undergraduates: A Guided Approach to Algebra, Geometry, Topology and Analysis.</i> Springer.</p>
+              <p class="cite">Chiossi, S. G. (2021). <a href="https://link.springer.com/book/10.1007/978-3-030-87174-1"><i>Essential Mathematics for Undergraduates: A Guided Approach to Algebra, Geometry, Topology and Analysis.</i></a> Springer.</p>
               <p class="gloss">My main reference for MA1100T Basic Discrete Mathematics (T). It covers the course content and a good deal beyond it, in depth.</p>
             </div>
           </li>
           <li>
             <span class="n">2.</span>
+            <a class="cover" href="https://www.wiley.com/en-us/shop/general-introductory-mathematics/abstract-algebra-3rd-edition-p-9780471433347" tabindex="-1" aria-hidden="true"><img src="https://media.wiley.com/product_data/coverImage300/49/04714333/0471433349.jpg" alt="" width="300" height="393" loading="lazy"></a>
             <div class="ref">
-              <p class="cite">Dummit, D. S., &amp; Foote, R. M. (2003). <i>Abstract Algebra</i> (3rd ed.). Wiley.</p>
+              <p class="cite">Dummit, D. S., &amp; Foote, R. M. (2003). <a href="https://www.wiley.com/en-us/shop/general-introductory-mathematics/abstract-algebra-3rd-edition-p-9780471433347"><i>Abstract Algebra</i></a> (3rd ed.). Wiley.</p>
               <p class="gloss">My own algebra did not start here &mdash; I found this too abstract at the time and turned to Gallian&rsquo;s <i>Contemporary Abstract Algebra</i> (2013), an easier text with many good examples and exercises. But one must still walk through the gates of Dummit and Foote.</p>
             </div>
           </li>
           <li>
             <span class="n">3.</span>
+            <a class="cover" href="https://link.springer.com/book/10.1007/978-3-031-41026-0" tabindex="-1" aria-hidden="true"><img src="https://media.springernature.com/w316/springer-static/cover/book/978-3-031-41026-0.jpg" alt="" width="316" height="477" loading="lazy"></a>
             <div class="ref">
-              <p class="cite">Axler, S. (2023). <i>Linear Algebra Done Right</i> (4th ed.). Springer.</p>
+              <p class="cite">Axler, S. (2023). <a href="https://link.springer.com/book/10.1007/978-3-031-41026-0"><i>Linear Algebra Done Right</i></a> (4th ed.). Springer.</p>
             </div>
           </li>
           <li>
             <span class="n">4.</span>
+            <a class="cover" href="https://bookstore.ams.org/gsm-134" tabindex="-1" aria-hidden="true"><img src="https://covers.openlibrary.org/b/id/14071332-L.jpg" alt="" width="330" height="500" loading="lazy"></a>
             <div class="ref">
-              <p class="cite">De Koninck, J.-M., &amp; Luca, F. (2012). <i>Analytic Number Theory: Exploring the Anatomy of Integers.</i> American Mathematical Society.</p>
+              <p class="cite">De Koninck, J.-M., &amp; Luca, F. (2012). <a href="https://bookstore.ams.org/gsm-134"><i>Analytic Number Theory: Exploring the Anatomy of Integers.</i></a> American Mathematical Society.</p>
               <p class="gloss">The first book on analytic number theory I encountered, and the one that made me fall in love with the subject. I prefer it to the standard reference by Apostol (1976), and the exercises come with solutions. I read M. Overholt&rsquo;s <i>A Course in Analytic Number Theory</i> (2014) alongside it; the two complement each other well.</p>
             </div>
           </li>
           <li>
             <span class="n">5.</span>
+            <a class="cover" href="https://store.doverpublications.com/products/9780486477664" tabindex="-1" aria-hidden="true"><img src="https://dover-books-us.imgix.net/covers/9780486477664.jpg?auto=format&amp;w=300" alt="" width="300" height="460" loading="lazy"></a>
             <div class="ref">
-              <p class="cite">Johnsonbaugh, R., &amp; Pfaffenberger, W. E. (1981). <i>Foundations of Mathematical Analysis.</i> Dover.</p>
+              <p class="cite">Johnsonbaugh, R., &amp; Pfaffenberger, W. E. (1981). <a href="https://store.doverpublications.com/products/9780486477664"><i>Foundations of Mathematical Analysis.</i></a> Dover.</p>
               <p class="gloss">Much more readable than the usual reference, Rudin&rsquo;s <i>Principles of Mathematical Analysis</i>. The exercises run from easy to hard and complement the exposition well. I used it for MA2108 Mathematical Analysis I. You cannot start by reading Rudin, but once you have a good grasp of real analysis it becomes manageable.</p>
             </div>
           </li>
@@ -274,7 +231,7 @@ h1 {
 
   </main>
 
-  <div class="row" style="--t: 1.23s; --d: .1s">
+  <div class="row">
     <div class="label" aria-hidden="true"></div>
     <footer class="body foot"><span>&copy; 2026 Thang Pang Ern</span></footer>
   </div>
