@@ -13,28 +13,24 @@
 <link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ECE8DF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 /* ==========================================================================
-   Thang Pang Ern — "Critical line"
-   One hairline runs down the page like Re(s) = 1/2. Labels sit to its left,
-   content to its right. On load the line draws itself from top to bottom
-   and each row fades in as the line reaches it.
+   Thang Pang Ern
+   Labels sit in a narrow column on the left, content to their right.
+   Times New Roman, black on white, links blue.
    ========================================================================== */
 
 :root {
-  --paper:  #ECE8DF;
-  --ink:    #15181F;
-  --muted:  #5F616B;
-  --line:   #BDB7AA;
-  --accent: #B5651D;
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000; /* secondary text: black too; put a grey here to soften it */
+  --line:   #C4C4C4; /* hairline borders */
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
 
   --label: 9rem;
-  --gap:   2.5rem;
-  --ease:  cubic-bezier(.2, .7, .2, 1);
+  --gap:   2.5rem; /* space between the left column and the content */
 }
 
 * { box-sizing: border-box; }
@@ -45,22 +41,22 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Geist, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
-  text-decoration-color: rgba(21, 24, 31, .3);
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
 }
-a:hover { color: #000; text-decoration-color: var(--ink); }
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
@@ -68,9 +64,9 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 }
 .skip:focus { left: .5rem; top: .5rem; }
 
-/* --- the line ------------------------------------------------------------ */
+/* --- layout -------------------------------------------------------------- */
 
-.page { max-width: 62rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
+.page { max-width: 59.5rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
 
 .row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
 
@@ -78,26 +74,18 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   flex: 0 0 var(--label);
   margin: 0;
   text-align: right;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 400;
   color: var(--muted);
 }
 
 .body {
-  position: relative;
   flex: 999 1 20rem;
   min-width: 0;
   margin: 0;
-  padding: 0 0 3.5rem var(--gap);
+  padding: 0 0 3.5rem;
 }
 .body.tight { padding-bottom: 2.25rem; }
-
-.body::before {
-  content: "";
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
 
 /* --- navigation ---------------------------------------------------------- */
 
@@ -106,30 +94,33 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   font-size: .9375rem;
   padding-bottom: 5rem;
 }
-.nav a { padding: .7rem 0; color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current="page"] {
-  color: var(--ink);
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
 }
 
-/* --- page title ---------------------------------------------------------- */
+/* --- page title: centred across both columns ----------------------------- */
 
-.hero { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 4rem; }
-
-.zero {
-  position: absolute; left: -3px;
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
+.hero {
+  flex-basis: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+  padding-bottom: 4rem;
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 
 .lede { margin: .5rem 0 0; max-width: 34rem; text-wrap: pretty; }
@@ -141,10 +132,8 @@ h1 {
 .foot { font-size: .875rem; color: var(--muted); padding-bottom: 3rem; }
 
 /* label offsets so each label sits level with the first line beside it */
-.label.at-nav   { padding-top: .7rem; }
-.label.at-text  { padding-top: .1rem; }
-.label.at-links { padding-top: .75rem; }
-.label.at-row   { padding-top: .6rem; }
+.label.at-text  { padding-top: .25rem; }
+.label.at-row   { padding-top: .75rem; }
 
 /* --- catalogue ----------------------------------------------------------- */
 
@@ -159,7 +148,7 @@ h1 {
   border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
   padding: .6rem 0;
 }
-.filter::placeholder { color: var(--muted); }
+.filter::placeholder { color: #767676; }
 .filter:focus { outline: none; border-bottom-color: var(--ink); }
 .count { font-size: .875rem; color: var(--muted); }
 
@@ -169,14 +158,13 @@ h1 {
   padding: .5rem 0;
   color: var(--ink); text-decoration: none;
 }
+a.cat-row { color: var(--link); } /* course titles with notes are blue */
 .cat-row .code { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cat-row .st { font-size: .875rem; color: var(--muted); white-space: nowrap; }
-a.cat-row:hover { color: var(--ink); }
 a.cat-row:hover .t {
   text-decoration: underline; text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
-a.cat-row:hover .st { color: var(--ink); }
 .cat-row.is-draft .t { color: var(--muted); }
 
 .is-hidden { display: none !important; }
@@ -196,56 +184,21 @@ a.cat-row:hover .st { color: var(--ink); }
   display: grid; grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 0 1rem; padding: .45rem 0;
 }
-.mods .code { font-size: .875rem; color: var(--muted); padding-top: .12rem; font-variant-numeric: tabular-nums; }
+.mods .code { font-size: .875rem; color: var(--muted); padding-top: .375rem; font-variant-numeric: tabular-nums; }
 .mods .who { display: block; font-size: .875rem; color: var(--muted); }
 .mods .is-aud .t { color: var(--muted); }
 .aud {
   display: inline-block; margin-left: .45rem; vertical-align: .08em;
-  font-size: .75rem; line-height: 1.5; color: var(--muted);
+  font-size: .8125rem; line-height: 1.5; color: var(--muted);
   border: 1px solid var(--line); padding: 0 .4rem;
 }
 
 .note {
   margin: 1rem 0 0; padding-left: .9rem;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--line);
   font-size: .9375rem; max-width: 38rem;
 }
 .note .k { display: block; font-size: .8125rem; color: var(--muted); }
-
-/* --- entrance animation ---------------------------------------------------
-   Each .row carries --t (when the line reaches it) and --d (how long the
-   line takes to cross it), so the segments join into one continuous stroke.
-   ------------------------------------------------------------------------ */
-
-@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
-@keyframes zero {
-  0%   { opacity: 0; transform: scale(0); }
-  55%  { opacity: 1; transform: scale(1.9); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.body::before {
-  transform-origin: top;
-  animation: draw var(--d, .3s) linear both;
-  animation-delay: var(--t, 0s);
-}
-
-.label { animation: fade .8s ease-out both; animation-delay: calc(var(--t, 0s) + .15s); }
-
-.body > * { animation: rise .8s var(--ease) both; animation-delay: calc(var(--t, 0s) + .08s); }
-.body > :nth-child(2) { animation-delay: calc(var(--t, 0s) + .16s); }
-.body > :nth-child(3) { animation-delay: calc(var(--t, 0s) + .24s); }
-.body > :nth-child(4) { animation-delay: calc(var(--t, 0s) + .32s); }
-
-.hero > .zero  { animation: zero .55s var(--ease) both; }
-.hero > h1     { animation-delay: calc(var(--t, 0s) + .1s); }
-.hero > .lede  { animation-delay: calc(var(--t, 0s) + .22s); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-}
 
 /* --- phones -------------------------------------------------------------- */
 
@@ -266,8 +219,8 @@ a.cat-row:hover .st { color: var(--ink); }
 
 <div class="page">
 
-  <div class="row" style="--t: 0s; --d: .18s">
-    <p class="label at-nav">Re(s) = ½</p>
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
     <nav class="body nav" aria-label="Site">
       <a href="/">About</a>
       <a href="/creatives">Creatives</a>
@@ -278,12 +231,8 @@ a.cat-row:hover .st { color: var(--ink); }
 
   <main id="main">
 
-    <div class="row" style="--t: .18s; --d: .3s">
-      <div class="label" aria-hidden="true"></div>
+    <div class="row">
       <header class="body hero">
-        <span class="zero" style="top: 18px; animation-delay: .25s" aria-hidden="true"></span>
-        <span class="zero" style="top: 114px; animation-delay: .38s" aria-hidden="true"></span>
-        <span class="zero" style="top: 170px; animation-delay: .46s" aria-hidden="true"></span>
         <h1>Notes</h1>
         <p class="lede">Typeset notes from courses I have taken or audited at NUS, together with a few expository articles.</p>
       </header>
@@ -291,7 +240,7 @@ a.cat-row:hover .st { color: var(--ink); }
 
     <!-- catalogue ---------------------------------------------------------- -->
 
-    <section class="row" style="--t: .48s; --d: .2s" aria-labelledby="h-notes">
+    <section class="row" aria-labelledby="h-notes">
       <h2 class="label at-text" id="h-notes">Course notes</h2>
       <div class="body tight">
         <p class="intro">Compiled from courses taken or audited at the National University of Singapore, and from my exchange at &Eacute;cole Polytechnique F&eacute;d&eacute;rale de Lausanne in Fall 2026. Entries marked <i>In preparation</i> are not yet written up.</p>
@@ -302,7 +251,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row level" style="--t: .68s; --d: .3s" aria-labelledby="h-2000">
+    <section class="row level" aria-labelledby="h-2000">
       <h3 class="label at-row" id="h-2000">2000-level</h3>
       <div class="body tight cat">
         <a class="cat-row" data-k="ma2002 calculus" href="/NEW/MA2002%20Calculus%20Notes%20TPE.pdf"><span class="code">MA2002</span><span class="t">Calculus</span><span class="st">PDF</span></a>
@@ -314,7 +263,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row level" style="--t: .98s; --d: .3s" aria-labelledby="h-3000">
+    <section class="row level" aria-labelledby="h-3000">
       <h3 class="label at-row" id="h-3000">3000-level</h3>
       <div class="body tight cat">
         <a class="cat-row" data-k="ma3201 algebra ii" href="/NEW/MA3201%20Algebra%20II%20Notes%20TPE.pdf"><span class="code">MA3201</span><span class="t">Algebra II</span><span class="st">PDF</span></a>
@@ -327,7 +276,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row level" style="--t: 1.28s; --d: .32s" aria-labelledby="h-4000">
+    <section class="row level" aria-labelledby="h-4000">
       <h3 class="label at-row" id="h-4000">4000-level</h3>
       <div class="body tight cat">
         <a class="cat-row" data-k="ma4203 galois theory" href="/NEW/MA4203%20Galois%20Theory%20Notes%20TPE.pdf"><span class="code">MA4203</span><span class="t">Galois Theory</span><span class="st">PDF</span></a>
@@ -343,7 +292,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row level" style="--t: 1.6s; --d: .35s" aria-labelledby="h-5000">
+    <section class="row level" aria-labelledby="h-5000">
       <h3 class="label at-row" id="h-5000">5000-level</h3>
       <div class="body cat">
         <div class="cat-row is-draft" data-k="ma5202 algebraic number theory"><span class="code">MA5202</span><span class="t">Algebraic Number Theory</span><span class="st">In preparation</span></div>
@@ -357,7 +306,7 @@ a.cat-row:hover .st { color: var(--ink); }
 
     <!-- articles ----------------------------------------------------------- -->
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-labelledby="h-articles">
+    <section class="row" aria-labelledby="h-articles">
       <h2 class="label at-text" id="h-articles">Articles</h2>
       <div class="body">
         <p class="intro">Short pieces written for the students I teach.</p>
@@ -370,7 +319,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-labelledby="h-h3">
+    <section class="row" aria-labelledby="h-h3">
       <h2 class="label at-text" id="h-h3">A-Levels</h2>
       <div class="body">
         <p class="intro">My solutions to the A-Level H3 Mathematics papers, 2015 to 2025.</p>
@@ -380,14 +329,14 @@ a.cat-row:hover .st { color: var(--ink); }
 
     <!-- coursework record -------------------------------------------------- -->
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-labelledby="h-record">
+    <section class="row" aria-labelledby="h-record">
       <h2 class="label at-text" id="h-record">Coursework</h2>
       <div class="body tight">
         <p class="intro">Modules read for credit, audited as a guest student, or taught as a teaching assistant, semester by semester.</p>
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 1, Semester 1">
+    <section class="row" aria-label="Year 1, Semester 1">
       <h3 class="label term at-row"><span class="y">Year 1, Sem 1</span><span>Fall 2024</span></h3>
       <div class="body tight">
         <ul class="mods">
@@ -406,7 +355,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 1, Semester 2">
+    <section class="row" aria-label="Year 1, Semester 2">
       <h3 class="label term at-row"><span class="y">Year 1, Sem 2</span><span>Spring 2025</span></h3>
       <div class="body tight">
         <ul class="mods">
@@ -422,7 +371,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 1, Special Term">
+    <section class="row" aria-label="Year 1, Special Term">
       <h3 class="label term at-row"><span class="y">Year 1, Special Term</span><span>Summer 2025</span></h3>
       <div class="body tight">
         <ul class="mods">
@@ -431,7 +380,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 2, Semester 1">
+    <section class="row" aria-label="Year 2, Semester 1">
       <h3 class="label term at-row"><span class="y">Year 2, Sem 1</span><span>Fall 2025</span></h3>
       <div class="body tight">
         <ul class="mods">
@@ -450,7 +399,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 2, Semester 2">
+    <section class="row" aria-label="Year 2, Semester 2">
       <h3 class="label term at-row"><span class="y">Year 2, Sem 2</span><span>Spring 2026</span></h3>
       <div class="body tight">
         <ul class="mods">
@@ -467,7 +416,7 @@ a.cat-row:hover .st { color: var(--ink); }
       </div>
     </section>
 
-    <section class="row" style="--t: 1.6s; --d: .35s" aria-label="Year 3, Semester 1, EPFL">
+    <section class="row" aria-label="Year 3, Semester 1, EPFL">
       <h3 class="label term at-row"><span class="y">Year 3, Sem 1</span><span>Fall 2026, EPFL</span></h3>
       <div class="body">
         <ul class="mods">
@@ -483,7 +432,7 @@ a.cat-row:hover .st { color: var(--ink); }
 
   </main>
 
-  <div class="row" style="--t: 1.6s; --d: .35s">
+  <div class="row">
     <div class="label" aria-hidden="true"></div>
     <footer class="body foot"><span>&copy; 2026 Thang Pang Ern</span></footer>
   </div>
@@ -492,7 +441,7 @@ a.cat-row:hover .st { color: var(--ink); }
 
 <script>
 /* Filter the catalogue by course code or title. Levels with no matching
-   course are hidden; the line above and below simply closes up. */
+   course are hidden. */
 (function () {
   var input = document.getElementById('filter');
   if (!input) return;
