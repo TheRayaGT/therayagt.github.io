@@ -11,46 +11,49 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
-<meta name="theme-color" content="#ECE8DF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <script>
-/* MathJax typesets the LaTeX in the OEIS section: $...$ inline, \[...\] displayed. */
+/* MathJax typesets the LaTeX in the Publications list ($...$ inline) in TeX Gyre
+   Termes, a Times maths font: the look of LaTeX's mathptmx package. */
 window.MathJax = {
-  tex: {
-    inlineMath:  [["$", "$"], ["\\(", "\\)"]],
-    displayMath: [["\\[", "\\]"], ["$$", "$$"]]
-  },
-  chtml: { displayAlign: "left", displayIndent: "1.5em" },
-  startup: { elements: ["#oeis"] }
+  tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] },
+  output: { font: "mathjax-termes" },
+  startup: { elements: ["#pubs"] }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js"></script>
 <style>
 /* ==========================================================================
-   Thang Pang Ern — "Critical line"
-   One hairline runs down the page like Re(s) = 1/2. Labels sit to its left,
-   content to its right, and the dots in the hero are spaced like the first
-   non-trivial zeros of the zeta function (14.13, 21.02, 25.01, 30.42, 32.94).
+   Thang Pang Ern
+   Labels sit in a narrow column on the left, content to their right.
 
-   On load the line draws itself from top to bottom, each zero appears as the
-   line passes it, and every row fades in as the line reaches it.
+   Type: Times New Roman for text, FZKai for Chinese, and TeX Gyre Termes
+   (Times-style maths, as with LaTeX's mathptmx) for mathematics.
+   Black on white, links blue.
    ========================================================================== */
 
-:root {
-  --paper:  #ECE8DF;
-  --ink:    #15181F;
-  --muted:  #5F616B;
-  --line:   #BDB7AA;
-  --accent: #B5651D;
+/* 汤邦恩 only (1.6 kB): a renamed subset of LXGW WenKai (SIL Open Font
+   License 1.1), used only when the visitor has no FZKai or other Kai font. */
+@font-face {
+  font-family: "Kai Fallback";
+  src: url(data:font/woff2;base64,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) format("woff2");
+  unicode-range: U+6069, U+6C64, U+90A6;
+  font-display: swap;
+}
 
-  /* width of the column left of the line, which is also the portrait's width;
+:root {
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000; /* labels, dates, footer: black too; put a grey here to soften them */
+  --line:   #C4C4C4; /* outline of the cards in the corner */
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
+
+  /* width of the left column, which is also the portrait's width;
      it grows on wider screens so the photo can be bigger */
   --label: clamp(9rem, 20vw, 14rem);
-  --gap:   2.5rem; /* space on either side of the line */
-  --ease:  cubic-bezier(.2, .7, .2, 1);
+  --gap:   2.5rem; /* space between the left column and the content */
 }
 
 * { box-sizing: border-box; }
@@ -61,22 +64,22 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Geist, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
-  text-decoration-color: rgba(21, 24, 31, .3);
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
 }
-a:hover { color: #000; text-decoration-color: var(--ink); }
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
@@ -84,32 +87,9 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 }
 .skip:focus { left: .5rem; top: .5rem; }
 
-/* --- the line ------------------------------------------------------------ */
+/* --- layout -------------------------------------------------------------- */
 
-.page { position: relative; max-width: calc(53rem + var(--label)); margin: 0 auto; padding: 2rem 1.5rem 0; }
-
-/* --- easter egg ----------------------------------------------------------
-   Three cards, fanned, in the top right. They sit quiet until hovered, when
-   the fan opens and the pips appear. The link goes to a blackjack table. */
-
-.egg {
-  position: absolute; top: 1.5rem; right: 1rem;
-  display: block; padding: .5rem;
-  line-height: 0;
-  color: var(--line);
-  text-decoration: none;
-  transition: color .3s var(--ease);
-}
-.egg:hover, .egg:focus-visible { color: var(--accent); }
-.egg svg { display: block; width: 34px; height: auto; overflow: visible; }
-.egg rect { fill: var(--paper); stroke: currentColor; stroke-width: 1.5; }
-.egg g { transform-origin: 17px 30px; transition: transform .45s var(--ease); }
-.egg .pip { fill: currentColor; stroke: none; opacity: 0; transition: opacity .3s ease .1s; }
-.egg:hover .l, .egg:focus-visible .l { transform: rotate(-20deg); }
-.egg:hover .r, .egg:focus-visible .r { transform: rotate(20deg); }
-.egg:hover .pip, .egg:focus-visible .pip { opacity: 1; }
-.egg:hover svg, .egg:focus-visible svg { animation: nudge .45s var(--ease); }
-@keyframes nudge { 50% { transform: translateY(-2px); } }
+.page { position: relative; max-width: calc(50.5rem + var(--label)); margin: 0 auto; padding: 2rem 1.5rem 0; }
 
 .row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
 
@@ -117,26 +97,42 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   flex: 0 0 var(--label);
   margin: 0;
   text-align: right;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 400;
   color: var(--muted);
 }
 
 .body {
-  position: relative;
   flex: 999 1 20rem;
   min-width: 0;
   margin: 0;
-  padding: 0 0 3.5rem var(--gap);
+  padding: 0 0 3.5rem;
 }
 
-/* the line itself: one segment per row, drawn in sequence on load */
-.body::before {
-  content: "";
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 1px;
-  background: var(--line);
+/* label offsets so each label sits level with the first line beside it */
+.label.at-large { padding-top: .375rem; }
+.label.at-text  { padding-top: .25rem; }
+.label.at-links { padding-top: .85rem; }
+
+/* --- easter egg ----------------------------------------------------------
+   Three cards, stacked, in the top right. Hovered, they fan out and the
+   pips appear. The link goes to a blackjack table. */
+
+.egg {
+  position: absolute; top: 1.5rem; right: 1rem;
+  display: block; padding: .5rem;
+  line-height: 0;
+  color: var(--line);
+  text-decoration: none;
 }
+.egg:hover, .egg:focus-visible { color: var(--link); }
+.egg svg { display: block; width: 34px; height: auto; overflow: visible; }
+.egg rect { fill: var(--paper); stroke: currentColor; stroke-width: 1.5; }
+.egg g { transform-origin: 17px 30px; }
+.egg .pip { fill: currentColor; stroke: none; opacity: 0; }
+.egg:hover .l, .egg:focus-visible .l { transform: rotate(-20deg); }
+.egg:hover .r, .egg:focus-visible .r { transform: rotate(20deg); }
+.egg:hover .pip, .egg:focus-visible .pip { opacity: 1; }
 
 /* --- navigation ---------------------------------------------------------- */
 
@@ -145,63 +141,64 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   font-size: .9375rem;
   padding-bottom: 5rem;
 }
-.nav a { padding: .7rem 0; color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current="page"] {
-  color: var(--ink);
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
 }
 
 /* --- hero ---------------------------------------------------------------- */
 
-.portrait-cell {
-  flex: 0 0 var(--label);
-  display: flex; flex-direction: column; align-items: center; gap: .9rem;
-  padding-bottom: 2rem;
+/* photo, name, Chinese name, social links, bio: top to bottom, centred across
+   both columns (the row has no label, so this takes the full width) */
+.hero {
+  flex-basis: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+  padding-bottom: 4rem;
 }
 
 .portrait {
   display: block;
-  flex: 0 0 auto;
-  width: 100%;
+  width: 11rem;
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
+  margin-bottom: .75rem;
 }
 
-.social { display: flex; justify-content: center; }
+/* each icon keeps a 2.75rem tap target */
+.social { display: flex; margin-top: -.5rem; }
 .social a {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.75rem; height: 2.75rem;
-  color: var(--muted);
   font-size: 1.3rem;
   text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
-}
-.social a:hover { color: var(--ink); transform: translateY(-2px); }
-
-.hero { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 4rem; }
-
-.zero {
-  position: absolute; left: -3px;
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 
 .cjk {
   margin: 0;
-  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: 1.125rem;
+  /* FZKai first; then the Kai fonts that ship with macOS and Windows; then the
+     embedded fallback above */
+  font-family: "FZKai-Z03S", "FZKai-Z03", "方正楷体简体", "方正楷体_GBK",
+               "Kaiti SC", "STKaiti", "华文楷体", "KaiTi", "楷体", "Kai Fallback", serif;
+  font-size: 1.375rem;
   letter-spacing: .3em;
+  margin-right: -.3em; /* cancels the spacing after the last character, so it centres true */
   color: var(--muted);
 }
 
@@ -212,7 +209,7 @@ h1 {
 .interests {
   list-style: none;
   display: flex; flex-direction: column; gap: .2rem;
-  font-size: 1.375rem; font-weight: 300; line-height: 1.45;
+  font-size: 1.375rem; font-weight: 400; line-height: 1.45;
 }
 
 .pubs { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
@@ -237,110 +234,12 @@ h1 {
 
 .foot { font-size: .875rem; color: var(--muted); padding-bottom: 3rem; }
 
-/* --- OEIS ---------------------------------------------------------------- */
-
-.intro { margin: 0 0 2rem; }
-
-.oeis {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-direction: column; gap: 2rem;
-}
-.oeis p { margin: 0; text-wrap: pretty; }
-.oeis .seq {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  margin-bottom: .2rem;
-}
-.oeis .seq a { font-weight: 500; font-variant-numeric: tabular-nums; }
-.oeis .when, .oeis .with { font-size: .875rem; color: var(--muted); }
-.oeis .when { white-space: nowrap; }
-.oeis .prop { margin-top: .45rem; }
-.oeis .tag { color: var(--muted); }
-.oeis .with { margin-top: .35rem; }
-
-.oeis mjx-container[display="true"] {
-  margin: .55rem 0 !important;
-  overflow-x: auto; overflow-y: hidden;
-}
-
-/* label offsets so each label sits level with the first line beside it */
-.label.at-nav   { padding-top: .7rem; }
-.label.at-large { padding-top: .45rem; }
-.label.at-text  { padding-top: .1rem; }
-.label.at-links { padding-top: .75rem; }
-
-/* --- entrance animation ---------------------------------------------------
-   Each .row carries --t (when the line reaches it) and --d (how long the
-   line takes to cross it), so the segments join into one continuous stroke.
-   ------------------------------------------------------------------------ */
-
-@keyframes draw   { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fade   { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise   { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
-@keyframes appear { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes zero {
-  0%   { opacity: 0; transform: scale(0); }
-  55%  { opacity: 1; transform: scale(1.9); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.body::before {
-  transform-origin: top;
-  animation: draw var(--d, .3s) linear both;
-  animation-delay: var(--t, 0s);
-}
-
-.label { animation: fade .8s ease-out both; animation-delay: calc(var(--t, 0s) + .15s); }
-
-.body > * { animation: rise .8s var(--ease) both; animation-delay: calc(var(--t, 0s) + .08s); }
-.body > :nth-child(2) { animation-delay: calc(var(--t, 0s) + .16s); }
-.body > :nth-child(3) { animation-delay: calc(var(--t, 0s) + .24s); }
-.body > :nth-child(4) { animation-delay: calc(var(--t, 0s) + .32s); }
-.body > :nth-child(5) { animation-delay: calc(var(--t, 0s) + .40s); }
-
-.hero > .zero { animation: zero .55s var(--ease) both; }
-.hero > h1    { animation-delay: calc(var(--t, 0s) + .1s); }
-.hero > .cjk  { animation-delay: calc(var(--t, 0s) + .22s); }
-.hero > .bio  { animation-delay: calc(var(--t, 0s) + .34s); }
-
-/* OEIS entries rise one by one as the line passes them (the list itself stays put) */
-.body > .oeis { animation: none; }
-.oeis > li {
-  animation: rise .8s var(--ease) both;
-  animation-delay: calc(var(--t, 0s) + .1s + var(--k, 0) * .2s);
-}
-.oeis > li:nth-child(2)    { --k: 1; }
-.oeis > li:nth-child(3)    { --k: 2; }
-.oeis > li:nth-child(4)    { --k: 3; }
-.oeis > li:nth-child(5)    { --k: 4; }
-.oeis > li:nth-child(6)    { --k: 5; }
-.oeis > li:nth-child(7)    { --k: 6; }
-.oeis > li:nth-child(8)    { --k: 7; }
-.oeis > li:nth-child(9)    { --k: 8; }
-.oeis > li:nth-child(10)   { --k: 9; }
-.oeis > li:nth-child(11)   { --k: 10; }
-.oeis > li:nth-child(n+12) { --k: 11; }
-
-.portrait { animation: appear 1s var(--ease) .2s both; }
-.social a { animation: rise .7s var(--ease) both; }
-.social a:nth-child(1) { animation-delay: .55s; }
-.social a:nth-child(2) { animation-delay: .63s; }
-.social a:nth-child(3) { animation-delay: .71s; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-}
-
 /* --- phones -------------------------------------------------------------- */
 
 @media (max-width: 540px) {
   :root { --gap: 1.25rem; }
   .label { flex-basis: 100%; text-align: left; padding: 0 0 .5rem !important; }
   .label:empty { display: none; }
-  .portrait-cell {
-    flex-basis: 100%;
-    flex-direction: row; align-items: center; justify-content: flex-start;
-    gap: 1rem; padding-bottom: 1.75rem;
-  }
   .portrait { width: 8.5rem; }
   .nav { padding-bottom: 3rem; }
   .egg { top: 1.2rem; right: .35rem; }
@@ -359,13 +258,13 @@ h1 {
       <g class="r"><rect x="7" y="4" width="20" height="28" rx="2.5"></rect></g>
       <g class="c">
         <rect x="7" y="4" width="20" height="28" rx="2.5"></rect>
-        <path class="pip" d="M17 10c0 0-5.4 4.6-5.4 7.3a2.7 2.7 0 0 0 4.7 1.9c-.2 1.5-.7 2.4-1.5 3.1h4.4c-.8-.7-1.3-1.6-1.5-3.1a2.7 2.7 0 0 0 4.7-1.9C22.4 14.6 17 10 17 10z"></path>
+        <path class="pip" d="M17 10c0 0-5.4 4.6-5.4 7.3a2.7 2.7 0 0 0 4.7 1.9c-.2 1.5-.7 2.4-1.5 3.1h4.4c-.8-.7-1.300-1.6-1.5-3.1a2.7 2.7 0 0 0 4.7-1.9C22.4 14.6 17 10 17 10z"></path>
       </g>
     </svg>
   </a>
 
-  <div class="row" style="--t: 0s; --d: .18s">
-    <p class="label at-nav">Re(s) = ½</p>
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
     <nav class="body nav" aria-label="Site">
       <a href="/" aria-current="page">About</a>
       <a href="/creatives">Creatives</a>
@@ -376,28 +275,21 @@ h1 {
 
   <main id="main">
 
-    <div class="row" style="--t: .18s; --d: .43s">
-      <div class="portrait-cell">
+    <div class="row">
+      <header class="body hero" id="about">
         <img class="portrait" src="/img/profile_pic.png" alt="Thang Pang Ern" width="400" height="400">
+        <h1>Thang Pang Ern</h1>
+        <p class="cjk" lang="zh">汤邦恩</p>
         <div class="social">
           <a href="https://github.com/TheRayaGT/" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
           <a href="https://www.linkedin.com/in/thang-pang-ern-85448a167/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/thangpangern" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
         </div>
-      </div>
-      <header class="body hero" id="about">
-        <span class="zero" style="top: 18px; animation-delay: .25s" aria-hidden="true"></span>
-        <span class="zero" style="top: 114px; animation-delay: .38s" aria-hidden="true"></span>
-        <span class="zero" style="top: 170px; animation-delay: .46s" aria-hidden="true"></span>
-        <span class="zero" style="top: 246px; animation-delay: .57s" aria-hidden="true"></span>
-        <span class="zero" style="top: 281px; animation-delay: .62s" aria-hidden="true"></span>
-        <h1>Thang Pang Ern</h1>
-        <p class="cjk" lang="zh">汤邦恩</p>
         <p class="bio">I am a third-year pure mathematics undergraduate at the National University of Singapore (NUS). Currently on exchange at École Polytechnique Fédérale de Lausanne (EPFL) for Fall 2026.</p>
       </header>
     </div>
 
-    <section class="row" style="--t: .61s; --d: .2s" aria-labelledby="h-interests">
+    <section class="row" aria-labelledby="h-interests">
       <h2 class="label at-large" id="h-interests">Interests</h2>
       <ul class="body interests">
         <li>In general, <b>analytic number theory</b></li>
@@ -406,16 +298,17 @@ h1 {
       </ul>
     </section>
 
-    <section class="row" style="--t: .81s; --d: .4s" aria-labelledby="h-pubs">
+    <!-- Newest first. Math is LaTeX between $...$ -->
+    <section class="row" aria-labelledby="h-pubs">
       <h2 class="label at-text" id="h-pubs">Publications</h2>
-      <ol class="body pubs">
+      <ol class="body pubs" id="pubs">
         <li>
           <span class="n">5.</span>
           <span class="ref">Cutting the gamma function in half (with See Hai Ong), <i>Parabola</i> Vol. 63 Issue 1 (2027), to appear.</span>
         </li>
         <li>
           <span class="n">4.</span>
-          <span class="ref">The irrationality of <i>ζ</i>(3) using modular forms, <i>Pittsburgh Interdisciplinary Mathematics Review</i> (2026), to appear. <a href="https://arxiv.org/abs/2607.17123">arXiv:2607.17123</a></span>
+          <span class="ref">The irrationality of $\zeta(3)$ using modular forms, <i>Pittsburgh Interdisciplinary Mathematics Review</i> (2026), to appear. <a href="https://arxiv.org/abs/2607.17123">arXiv:2607.17123</a></span>
         </li>
         <li>
           <span class="n">3.</span>
@@ -432,7 +325,7 @@ h1 {
       </ol>
     </section>
 
-    <section class="row" style="--t: 1.21s; --d: .36s" aria-labelledby="h-docs">
+    <section class="row" aria-labelledby="h-docs">
       <h2 class="label at-links" id="h-docs">Documents</h2>
       <div class="body docs">
         <a href="/NEW/Thang%20Pang%20Ern%20CV.pdf">Curriculum Vitae</a>
@@ -447,7 +340,7 @@ h1 {
       </div>
     </section>
 
-    <section class="row" style="--t: 1.57s; --d: .18s" aria-labelledby="h-contact">
+    <section class="row" aria-labelledby="h-contact">
       <h2 class="label at-text" id="h-contact">Contact</h2>
       <div class="body contact">
         <p><i class="fa fa-envelope-o" aria-hidden="true"></i><span>thangpangern at u.nus.edu</span></p>
@@ -455,83 +348,9 @@ h1 {
       </div>
     </section>
 
-    <!-- Newest first. Math is LaTeX: $...$ inline, \[...\] displayed; write < as &lt;.
-         Each new entry: add about .2s to this row's --d and to the footer's --t. -->
-    <section class="row" style="--t: 1.75s; --d: 2.2s" aria-labelledby="h-oeis">
-      <h2 class="label at-text" id="h-oeis">OEIS</h2>
-      <div class="body" id="oeis">
-        <p class="intro">Contributions to the <a href="https://oeis.org/">Online Encyclopedia of Integer Sequences</a>.</p>
-        <ol class="oeis">
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A028347">A028347</a><span class="when">Oct 2026</span></p>
-            <p>$a(n)=n^2-4$.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> For $n\ge 1$, $a(n+1)$ is the minimum number of non-overlapping rectangular tiles, with sides on grid lines, which can be placed on an $n^2\times n^2$ grid of unit squares so that each row and each column contains exactly one uncovered unit square. The case $n=45$, i.e. $a(46)=2112$, is Problem 6 of the 2025 International Mathematical Olympiad ($2025\times 2025$ grid).</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A396925">A396925</a><span class="when">Aug 2026</span></p>
-            <p>Numbers $k$ which have a divisor $d$ such that $d^2&lt;k$ and $\phi(d)=\phi(k/d)$, where $\phi$ denotes Euler's totient function.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A195055">A195055</a><span class="when">Jul 2026</span></p>
-            <p>Decimal expansion of $\dfrac{\pi^2}{3}$.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> equals \[\sum_{n=1}^{\infty}\frac{H(n)}{T(n)},\] where $H(n)$ is the $n^{\text{th}}$ harmonic number and $T(n)$ is the $n^{\text{th}}$ triangular number.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A062119">A062119</a><span class="when">Jul 2026</span></p>
-            <p>$a(n)=n!\,(n-1)$.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> equals \[\left(\sum_{k=1}^{\infty}\prod_{i=1}^{n}\frac{1}{k+i}\right)^{-1}.\]</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A397310">A397310</a><span class="when">Jul 2026</span></p>
-            <p>Decimal expansion of $\displaystyle\int_{0}^{\pi}\cos(\cos x)\;dx$.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A069998">A069998</a><span class="when">Jul 2026</span></p>
-            <p>Decimal expansion of $\displaystyle\sqrt{\frac{\pi}{2}}$.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> equals $\displaystyle\int_{0}^{\infty}\frac{\sin(x^2)}{x^2}\;dx$.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A039686">A039686</a><span class="when">May 2026</span></p>
-            <p>Squares which are the concatenation of two nonzero squares.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> the sequence is infinite because it contains $49\cdot 10^{2i}$ for $i\ge 0$ since $(7\cdot 10^i)^2$ can be split into the initial 4 and $9\cdot 10^{2i}$ with square root $3\cdot 10^i$.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A395338">A395338</a><span class="when">Apr 2026</span></p>
-            <p>Primes whose square is a concatenation of exactly 2 distinct strictly increasing non-zero squares.</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A342316">A342316</a><span class="when">Feb 2026</span></p>
-            <p>Decimal expansion of $\dfrac{\pi}{2}-\log 2$.</p>
-            <p class="prop"><span class="tag">Contributed property:</span> equals \[\int_{1}^{\infty}\log\left(1+\frac{1}{x^2}\right)\;dx.\]</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A392834">A392834</a><span class="when">Jan 2026</span></p>
-            <p>Time taken to get $n$ people from one side of a bridge to the other where (a) the only flashlight must be carried when crossing; (b) at most three people may cross at the same time; (c) a group crosses at the speed of the slowest member; and (d) the $k^{\text{th}}$ person requires $k$ seconds to cross the bridge.</p>
-            <p class="with">With Gerard Sayson</p>
-          </li>
-
-          <li>
-            <p class="seq"><a href="https://oeis.org/A392835">A392835</a><span class="when">Jan 2026</span></p>
-            <p>Number of ordered pairs $(i,j)$ with $1\le i,j\le n$ such that $\gcd(i+j,ij)=\gcd(i,j)$.</p>
-          </li>
-
-        </ol>
-      </div>
-    </section>
-
   </main>
 
-  <div class="row" style="--t: 3.95s; --d: .1s">
+  <div class="row">
     <div class="label" aria-hidden="true"></div>
     <footer class="body foot"><span>© 2026 Thang Pang Ern</span></footer>
   </div>
