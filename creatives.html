@@ -13,28 +13,24 @@
 <link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ECE8DF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 /* ==========================================================================
-   Thang Pang Ern — "Critical line"
-   One hairline runs down the page like Re(s) = 1/2. Labels sit to its left,
-   content to its right. On load the line draws itself from top to bottom
-   and each row fades in as the line reaches it.
+   Thang Pang Ern
+   Labels sit in a narrow column on the left, content to their right.
+   Times New Roman, black on white, links blue.
    ========================================================================== */
 
 :root {
-  --paper:  #ECE8DF;
-  --ink:    #15181F;
-  --muted:  #5F616B;
-  --line:   #BDB7AA;
-  --accent: #B5651D;
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000; /* secondary text: black too; put a grey here to soften it */
+  --line:   #C4C4C4; /* hairline borders */
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
 
   --label: 9rem;
-  --gap:   2.5rem;
-  --ease:  cubic-bezier(.2, .7, .2, 1);
+  --gap:   2.5rem; /* space between the left column and the content */
 }
 
 * { box-sizing: border-box; }
@@ -45,22 +41,22 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Geist, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
-  text-decoration-color: rgba(21, 24, 31, .3);
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
 }
-a:hover { color: #000; text-decoration-color: var(--ink); }
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
@@ -68,9 +64,9 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 }
 .skip:focus { left: .5rem; top: .5rem; }
 
-/* --- the line ------------------------------------------------------------ */
+/* --- layout -------------------------------------------------------------- */
 
-.page { max-width: 62rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
+.page { max-width: 59.5rem; margin: 0 auto; padding: 2rem 1.5rem 0; }
 
 .row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
 
@@ -78,26 +74,18 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   flex: 0 0 var(--label);
   margin: 0;
   text-align: right;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 400;
   color: var(--muted);
 }
 
 .body {
-  position: relative;
   flex: 999 1 20rem;
   min-width: 0;
   margin: 0;
-  padding: 0 0 3.5rem var(--gap);
+  padding: 0 0 3.5rem;
 }
 .body.tight { padding-bottom: 2.25rem; }
-
-.body::before {
-  content: "";
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
 
 /* --- navigation ---------------------------------------------------------- */
 
@@ -106,30 +94,33 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
   font-size: .9375rem;
   padding-bottom: 5rem;
 }
-.nav a { padding: .7rem 0; color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current="page"] {
-  color: var(--ink);
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
 }
 
-/* --- page title ---------------------------------------------------------- */
+/* --- page title: centred across both columns ----------------------------- */
 
-.hero { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 4rem; }
-
-.zero {
-  position: absolute; left: -3px;
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
+.hero {
+  flex-basis: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+  padding-bottom: 4rem;
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 
 .lede { margin: .5rem 0 0; max-width: 34rem; text-wrap: pretty; }
@@ -141,10 +132,7 @@ h1 {
 .foot { font-size: .875rem; color: var(--muted); padding-bottom: 3rem; }
 
 /* label offsets so each label sits level with the first line beside it */
-.label.at-nav   { padding-top: .7rem; }
-.label.at-text  { padding-top: .1rem; }
-.label.at-links { padding-top: .75rem; }
-.label.at-row   { padding-top: .6rem; }
+.label.at-text  { padding-top: .25rem; }
 
 /* --- films --------------------------------------------------------------- */
 
@@ -155,17 +143,15 @@ h1 {
 .fig { margin: 0; }
 .fig-thumb {
   display: block; position: relative; overflow: hidden;
-  aspect-ratio: 16 / 9; background: #DDD8CC;
+  aspect-ratio: 16 / 9; background: #EEEEEE;
 }
 .fig-thumb img {
   display: block; width: 100%; height: 100%; object-fit: cover;
-  transition: transform .6s var(--ease);
 }
-.fig-thumb:hover img { transform: scale(1.03); }
 .play {
   position: absolute; left: .6rem; bottom: .6rem;
   width: 2rem; height: 2rem; border-radius: 50%;
-  background: rgba(21, 24, 31, .72); color: var(--paper);
+  background: rgba(0, 0, 0, .72); color: var(--paper);
   display: flex; align-items: center; justify-content: center;
 }
 .play svg { width: .7rem; height: .7rem; margin-left: 2px; fill: currentColor; }
@@ -181,44 +167,8 @@ h1 {
 /* --- gear ---------------------------------------------------------------- */
 
 .gear { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .75rem 1rem; }
-.gear dt { font-size: .875rem; color: var(--muted); padding-top: .12rem; }
+.gear dt { font-size: .875rem; color: var(--muted); padding-top: .375rem; }
 .gear dd { margin: 0; }
-
-
-/* --- entrance animation ---------------------------------------------------
-   Each .row carries --t (when the line reaches it) and --d (how long the
-   line takes to cross it), so the segments join into one continuous stroke.
-   ------------------------------------------------------------------------ */
-
-@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
-@keyframes zero {
-  0%   { opacity: 0; transform: scale(0); }
-  55%  { opacity: 1; transform: scale(1.9); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.body::before {
-  transform-origin: top;
-  animation: draw var(--d, .3s) linear both;
-  animation-delay: var(--t, 0s);
-}
-
-.label { animation: fade .8s ease-out both; animation-delay: calc(var(--t, 0s) + .15s); }
-
-.body > * { animation: rise .8s var(--ease) both; animation-delay: calc(var(--t, 0s) + .08s); }
-.body > :nth-child(2) { animation-delay: calc(var(--t, 0s) + .16s); }
-.body > :nth-child(3) { animation-delay: calc(var(--t, 0s) + .24s); }
-.body > :nth-child(4) { animation-delay: calc(var(--t, 0s) + .32s); }
-
-.hero > .zero  { animation: zero .55s var(--ease) both; }
-.hero > h1     { animation-delay: calc(var(--t, 0s) + .1s); }
-.hero > .lede  { animation-delay: calc(var(--t, 0s) + .22s); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-}
 
 /* --- phones -------------------------------------------------------------- */
 
@@ -237,8 +187,8 @@ h1 {
 
 <div class="page">
 
-  <div class="row" style="--t: 0s; --d: .18s">
-    <p class="label at-nav">Re(s) = ½</p>
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
     <nav class="body nav" aria-label="Site">
       <a href="/">About</a>
       <a href="/creatives" aria-current="page">Creatives</a>
@@ -249,18 +199,14 @@ h1 {
 
   <main id="main">
 
-    <div class="row" style="--t: .18s; --d: .3s">
-      <div class="label" aria-hidden="true"></div>
+    <div class="row">
       <header class="body hero">
-        <span class="zero" style="top: 18px; animation-delay: .25s" aria-hidden="true"></span>
-        <span class="zero" style="top: 114px; animation-delay: .38s" aria-hidden="true"></span>
-        <span class="zero" style="top: 170px; animation-delay: .46s" aria-hidden="true"></span>
         <h1>Creatives</h1>
         <p class="lede">I am interested in landscape photography, long exposures and timelapse films.</p>
       </header>
     </div>
 
-    <section class="row" style="--t: .48s; --d: .4s" aria-labelledby="h-films">
+    <section class="row" aria-labelledby="h-films">
       <h2 class="label at-text" id="h-films">Films</h2>
       <div class="body">
         <p class="intro">I am inspired by the timelapse photographers Dimid Vazhnik, Kirill Neiezhmakov and Keith Loutit, and by the flowmotion photographer Rob Whitworth.</p>
@@ -290,7 +236,7 @@ h1 {
       </div>
     </section>
 
-    <section class="row" style="--t: .88s; --d: .35s" aria-labelledby="h-field">
+    <section class="row" aria-labelledby="h-field">
       <h2 class="label at-text" id="h-field">Fieldwork</h2>
       <div class="body prose">
         <p>I work mainly in landscape photography, and I have shot in Jakarta, Kuala Lumpur and Dubai. As of August 2026, I have also photographed in the Chinese cities below, with more to come. I like long exposures on a tripod, and I hope to shoot star trails some day.</p>
@@ -302,7 +248,7 @@ h1 {
       </div>
     </section>
 
-    <section class="row" style="--t: 1.23s; --d: .2s" aria-labelledby="h-gear">
+    <section class="row" aria-labelledby="h-gear">
       <h2 class="label at-text" id="h-gear">Gear</h2>
       <dl class="body gear">
         <dt>Body</dt><dd>Sony A7 III</dd>
@@ -314,7 +260,7 @@ h1 {
 
   </main>
 
-  <div class="row" style="--t: 1.43s; --d: .1s">
+  <div class="row">
     <div class="label" aria-hidden="true"></div>
     <footer class="body foot"><span>&copy; 2026 Thang Pang Ern</span></footer>
   </div>
