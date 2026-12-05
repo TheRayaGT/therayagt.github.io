@@ -138,10 +138,10 @@ h1 {
 
 .books { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 2rem; }
 .books li { display: flex; gap: .9rem; }
-/* covers load from each publisher's site (Open Library for the AMS title) */
+/* covers load from each publisher's site (Open Library and Cambridge for the two AMS titles) */
 .books .cover { flex: 0 0 5.5rem; align-self: flex-start; margin: .35rem .35rem 0 0; line-height: 0; }
 .books .cover img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
-.books .n { flex: 0 0 1.25rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.books .n { flex: 0 0 1.6rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .books .ref { flex: 1 1 auto; min-width: 0; }
 .cite { margin: 0; text-wrap: pretty; }
 .gloss { margin: .4rem 0 0; font-size: .9375rem; color: var(--muted); max-width: 38rem; text-wrap: pretty; }
@@ -177,14 +177,14 @@ h1 {
     <div class="row">
       <header class="body hero">
         <h1>Book Recommendations</h1>
-        <p class="lede">Five texts from a home library of over 200 books, mostly mathematics. I&rsquo;m a big fan of Springer.</p>
+        <p class="lede">Twelve texts from a home library of over 200 books, mostly mathematics. I&rsquo;m a big fan of Springer.</p>
       </header>
     </div>
 
     <section class="row" aria-labelledby="h-reading">
       <h2 class="label at-text" id="h-reading">Reading</h2>
       <div class="body">
-        <p class="intro">The books that have helped me most so far, with a note on each.</p>
+        <p class="intro">The books that have helped me most so far, some with a note.</p>
         <ol class="books">
           <li>
             <span class="n">1.</span>
@@ -223,6 +223,55 @@ h1 {
             <div class="ref">
               <p class="cite">Johnsonbaugh, R., &amp; Pfaffenberger, W. E. (1981). <a href="https://store.doverpublications.com/products/9780486477664"><i>Foundations of Mathematical Analysis.</i></a> Dover.</p>
               <p class="gloss">Much more readable than the usual reference, Rudin&rsquo;s <i>Principles of Mathematical Analysis</i>. The exercises run from easy to hard and complement the exposition well. I used it for MA2108 Mathematical Analysis I. You cannot start by reading Rudin, but once you have a good grasp of real analysis it becomes manageable.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">6.</span>
+            <a class="cover" href="https://link.springer.com/book/10.1007/978-3-032-26888-4" tabindex="-1" aria-hidden="true"><img src="https://media.springernature.com/w316/springer-static/cover/book/978-3-032-26888-4.jpg" alt="" width="316" height="477" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Grechuk, B. (2026). <a href="https://link.springer.com/book/10.1007/978-3-032-26888-4"><i>Landscape of 21st Century Mathematics: Selected Advances, 2001&ndash;2025</i></a> (2nd ed.). Springer.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">7.</span>
+            <a class="cover" href="https://link.springer.com/book/10.1007/978-3-030-19096-5" tabindex="-1" aria-hidden="true"><img src="https://media.springernature.com/w316/springer-static/cover/book/978-3-030-19096-5.jpg" alt="" width="316" height="477" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Grechuk, B. (2019). <a href="https://link.springer.com/book/10.1007/978-3-030-19096-5"><i>Theorems of the 21st Century: Volume I.</i></a> Springer.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">8.</span>
+            <a class="cover" href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781118218457" tabindex="-1" aria-hidden="true"><img src="https://media.wiley.com/product_data/coverImage300/57/11180720/1118072057.jpg" alt="" width="300" height="480" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Cox, D. A. (2012). <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781118218457"><i>Galois Theory</i></a> (2nd ed.). Wiley.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">9.</span>
+            <a class="cover" href="https://pubs.ams.org/ebooks/clrm/032" tabindex="-1" aria-hidden="true"><img src="https://assets.cambridge.org/97808838/57571/large_cover/9780883857571i.jpg" alt="" width="454" height="648" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Carter, N. (2009). <a href="https://pubs.ams.org/ebooks/clrm/032"><i>Visual Group Theory.</i></a> Mathematical Association of America.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">10.</span>
+            <a class="cover" href="https://www.wiley.com/en-us/shop/general-introductory-mathematics/number-theory-a-lively-introduction-with-proofs-applications-and-stories-1st-edition-p-9780470424131" tabindex="-1" aria-hidden="true"><img src="https://media.wiley.com/product_data/coverImage300/33/04704241/0470424133.jpg" alt="" width="300" height="393" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Pommersheim, J. E., Marks, T. K., &amp; Flapan, E. L. (2010). <a href="https://www.wiley.com/en-us/shop/general-introductory-mathematics/number-theory-a-lively-introduction-with-proofs-applications-and-stories-1st-edition-p-9780470424131"><i>Number Theory: A Lively Introduction with Proofs, Applications, and Stories.</i></a> Wiley.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">11.</span>
+            <a class="cover" href="https://www.cengage.ca/c/calculus-8e-stewart/9781285740621/" tabindex="-1" aria-hidden="true"><img src="https://www.cengage.com/covers/imageServlet?image_type=LRGFC&amp;catalog=cengage&amp;productISBN13=9781285740621" alt="" width="551" height="648" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Stewart, J. (2016). <a href="https://www.cengage.ca/c/calculus-8e-stewart/9781285740621/"><i>Calculus</i></a> (8th ed.). Cengage Learning.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">12.</span>
+            <a class="cover" href="https://link.springer.com/book/10.1007/978-3-030-33143-6" tabindex="-1" aria-hidden="true"><img src="https://media.springernature.com/w316/springer-static/cover/book/978-3-030-33143-6.jpg" alt="" width="316" height="475" loading="lazy"></a>
+            <div class="ref">
+              <p class="cite">Axler, S. (2020). <a href="https://link.springer.com/book/10.1007/978-3-030-33143-6"><i>Measure, Integration &amp; Real Analysis.</i></a> Springer.</p>
             </div>
           </li>
         </ol>
