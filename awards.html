@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awards · Thang Pang Ern</title>
+<meta name="description" content="Awards and competitions of Thang Pang Ern, mathematics undergraduate at the National University of Singapore.">
+<meta name="author" content="Thang Pang Ern">
+<meta property="og:title" content="Awards · Thang Pang Ern">
+<meta property="og:description" content="Awards and competitions of Thang Pang Ern, mathematics undergraduate at the National University of Singapore.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+/* ==========================================================================
+   Thang Pang Ern · Awards
+   Same layout as the About page: the year sits in the narrow left column,
+   that year's awards to its right, newest first.
+   ========================================================================== */
+
+:root {
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000; /* issuer and month lines: put a grey here to soften them */
+  --line:   #C4C4C4; /* outline of the cards in the corner, and the year rules */
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
+
+  --label: clamp(9rem, 20vw, 14rem);
+  --gap:   2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+/* --- layout -------------------------------------------------------------- */
+
+.page { position: relative; max-width: calc(50.5rem + var(--label)); margin: 0 auto; padding: 2rem 1.5rem 0; }
+
+.row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
+
+.label {
+  flex: 0 0 var(--label);
+  margin: 0;
+  text-align: right;
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.body {
+  flex: 999 1 20rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 3.5rem;
+}
+
+/* --- easter egg (as on the About page) ---------------------------------- */
+
+.egg {
+  position: absolute; top: 1.5rem; right: 1rem;
+  display: block; padding: .5rem;
+  line-height: 0;
+  color: var(--line);
+  text-decoration: none;
+}
+.egg:hover, .egg:focus-visible { color: var(--link); }
+.egg svg { display: block; width: 34px; height: auto; overflow: visible; }
+.egg rect { fill: var(--paper); stroke: currentColor; stroke-width: 1.5; }
+.egg g { transform-origin: 17px 30px; }
+.egg .pip { fill: currentColor; stroke: none; opacity: 0; }
+.egg:hover .l, .egg:focus-visible .l { transform: rotate(-20deg); }
+.egg:hover .r, .egg:focus-visible .r { transform: rotate(20deg); }
+.egg:hover .pip, .egg:focus-visible .pip { opacity: 1; }
+
+/* --- navigation ---------------------------------------------------------- */
+
+.nav {
+  display: flex; flex-wrap: wrap; gap: 0 1.75rem;
+  font-size: .9375rem;
+  padding-bottom: 5rem;
+}
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+
+/* --- page title ---------------------------------------------------------- */
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.intro { padding-bottom: 4rem; }
+
+/* --- years and awards ---------------------------------------------------- */
+
+/* the year, level with the first award's title */
+.year {
+  font-size: 1.375rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.awards {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.awards li p { margin: 0; text-wrap: pretty; }
+.awards .t { font-size: 1.1875rem; line-height: 1.45; }
+.awards .m { font-size: .9375rem; color: var(--muted); font-style: italic; }
+.awards .d { font-size: 1.0625rem; margin-top: .15rem; }
+
+/* line the year up with the rule's padding */
+.year { padding-top: calc(1rem + 1px); }
+
+
+/* --- logos ---------------------------------------------------------------
+   Each award has the organiser's logo on its left. Most logos load from the
+   organiser's own site or Wikipedia; the two from Instagram are saved in
+   /img/logos/. If a logo ever fails to load, a small badge with the
+   organiser's initials shows in its place. */
+
+.awards li { display: grid; grid-template-columns: 3.5rem 1fr; column-gap: 1rem; align-items: start; }
+.awards li > .logo { grid-row: 1 / span 3; }
+.awards li > p { grid-column: 2; }
+
+.logo {
+  position: relative;
+  width: 3.5rem; height: 3rem;
+  margin-top: .15rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: .4rem;
+  font-size: .75rem; letter-spacing: .04em; color: #6B6B6B;
+}
+.logo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  background: var(--paper);
+}
+/* for a wide logo whose square emblem sits at its left end (Simon Marais),
+   show only the emblem */
+.logo.mark img { width: 3rem; left: .25rem; object-fit: cover; object-position: left center; }
+
+/* once a real logo loads, drop the outline */
+.logo:has(img) { border-color: transparent; color: transparent; }
+
+@media (max-width: 540px) {
+  .awards li { grid-template-columns: 2.75rem 1fr; column-gap: .75rem; }
+  .logo { width: 2.75rem; height: 2.5rem; }
+  .logo.mark img { width: 2.5rem; left: .125rem; }
+}
+
+.foot { font-size: .875rem; color: var(--muted); padding-bottom: 3rem; }
+
+/* --- phones -------------------------------------------------------------- */
+
+@media (max-width: 540px) {
+  :root { --gap: 1.25rem; }
+  .label { flex-basis: 100%; text-align: left; padding: 0 0 .5rem !important; }
+  .label:empty { display: none; }
+  .year { padding-top: 0 !important; }
+  .awards { border-top: 0; padding-top: 0; }
+  .nav { padding-bottom: 3rem; }
+  .egg { top: 1.2rem; right: .35rem; }
+  .egg svg { width: 26px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <a class="egg" href="/blackjack.html" aria-label="A game of blackjack" title="Six decks, five tables, no limit">
+    <svg viewBox="0 0 34 38" aria-hidden="true" focusable="false">
+      <g class="l"><rect x="7" y="4" width="20" height="28" rx="2.5"></rect></g>
+      <g class="r"><rect x="7" y="4" width="20" height="28" rx="2.5"></rect></g>
+      <g class="c">
+        <rect x="7" y="4" width="20" height="28" rx="2.5"></rect>
+        <path class="pip" d="M17 10c0 0-5.4 4.6-5.4 7.3a2.7 2.7 0 0 0 4.7 1.9c-.2 1.5-.7 2.4-1.5 3.1h4.4c-.8-.7-1.300-1.6-1.5-3.1a2.7 2.7 0 0 0 4.7-1.9C22.4 14.6 17 10 17 10z"></path>
+      </g>
+    </svg>
+  </a>
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <nav class="body nav" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/awards" aria-current="page">Awards</a>
+      <a href="/creatives">Creatives</a>
+      <a href="/notes">Notes</a>
+      <a href="/book_recommendations">Books</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <div class="row">
+      <div class="label" aria-hidden="true"></div>
+      <header class="body intro">
+        <h1>Awards</h1>
+      </header>
+    </div>
+
+    <!-- Each year is one row: the year on the left, its awards on the right, newest first. -->
+
+    <section class="row" aria-labelledby="y2026">
+      <h2 class="label year" id="y2026">2026</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">NUS<img src="https://upload.wikimedia.org/wikipedia/en/b/b9/NUS_coat_of_arms.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Dean’s List, AY2025/26 Semester 2</p>
+          <p class="m">National University of Singapore</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IYMC<img src="https://iymc.info/src/icon2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Youth Math Challenge 2025 — <b>Silver Honour</b></p>
+          <p class="m">International Youth Math Challenge</p>
+          <p class="d">25/30 in the final round; top 5% of all participants worldwide.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2025">
+      <h2 class="label year" id="y2025">2025</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">JS<img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Jane_Street_Capital_Logo.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Estimathon — <b>Third place</b></p>
+          <p class="m">Jane Street</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IGMO<img src="/img/logos/igmo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Gamma Mathematical Olympiad 2025 — <b>Silver</b></p>
+          <p class="m">Instagram Math Community</p>
+          <p class="d">Scored 24/42.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IYMC<img src="https://iymc.info/src/icon2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Youth Math Challenge 2024 — <b>Silver Honour</b> and <b>National Award</b></p>
+          <p class="m">International Youth Math Challenge</p>
+          <p class="d">15/20 in the final round; top 7% worldwide. Third-best participant from Singapore.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2024">
+      <h2 class="label year" id="y2024">2024</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">NUS<img src="https://upload.wikimedia.org/wikipedia/en/b/b9/NUS_coat_of_arms.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">HSA1000 Video Symposium — <b>Winner</b>, Historic Core category</p>
+          <p class="m">NUS Faculty of Arts and Social Sciences</p>
+          <p class="d">Our video on Tiong Bahru received the most votes and was named the most popular submission.</p>
+        </li>
+        <li>
+          <span class="logo mark" aria-hidden="true">SMMC<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/simonmaraislogo-h-ondark-pms715.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Simon Marais Mathematics Competition 2024 — Participant</p>
+          <p class="m">Simon Marais Mathematics Competition</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2023">
+      <h2 class="label year" id="y2023">2023</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">CAM<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Coat_of_Arms_of_the_University_of_Cambridge.svg/250px-Coat_of_Arms_of_the_University_of_Cambridge.svg.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">UK University Integration Bee — <b>Perfect score</b></p>
+          <p class="m">University of Cambridge</p>
+          <p class="d">With Devandhira Wijaya Wangsa.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IYMC<img src="https://iymc.info/src/icon2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Youth Math Challenge 2023 — <b>Gold Honour</b></p>
+          <p class="m">International Youth Math Challenge</p>
+          <p class="d">18/20 in the final round; top 3% worldwide.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IGMO<img src="/img/logos/igmo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Gamma Mathematical Olympiad 2023 — Honourable Mention</p>
+          <p class="m">Instagram Math Community</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2022">
+      <h2 class="label year" id="y2022">2022</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">IYMC<img src="https://iymc.info/src/icon2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Youth Math Challenge 2022 — <b>Silver Honour</b> and <b>National Award</b></p>
+          <p class="m">International Youth Math Challenge</p>
+          <p class="d">15/20 in the final round; top 7% worldwide. Top-performing participant from Singapore.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IGMO<img src="/img/logos/igmo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Gamma Mathematical Olympiad 2022 — Honourable Mention</p>
+          <p class="m">Instagram Math Community</p>
+          <p class="d">Scored 30/50 in Round 1 and advanced to Round 2.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2021">
+      <h2 class="label year" id="y2021">2021</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2021 (Open) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">TMJC<img src="https://upload.wikimedia.org/wikipedia/commons/4/47/TMJC.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Fastest Fingers Graphing Calculator Competition 2021 — <b>Third place</b></p>
+          <p class="m">Tampines Meridian Junior College</p>
+          <p class="d">A quickfire team contest on H2 Mathematics with graphing calculators, sponsored by Texas Instruments. With Chua Boon Hsuan, Tan Ming Hui and Lou Jia Jun, reached the five-college final.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">IMMC<img src="https://immchallenge.org/wp-content/uploads/2026/06/cropped-IMMC-transparent512-192x192.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Mathematical Modelling Challenge 2021 — <b>Merit</b></p>
+          <p class="m">International Mathematical Modelling Challenge</p>
+          <p class="d">Team report: <i>Who is the G.O.A.T.?</i></p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">HM<img src="/img/logos/heymatheists.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Instagram Cognitive Calculus Contest — <b>6th of 240</b></p>
+          <p class="m">HeyMatheists</p>
+          <p class="d">Differential equations, integration and numerical analysis.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">UW<img src="https://upload.wikimedia.org/wikipedia/en/6/6e/University_of_Waterloo_seal.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Euclid Mathematics Contest — <b>Distinction</b></p>
+          <p class="m">University of Waterloo</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2020">
+      <h2 class="label year" id="y2020">2020</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">IGMO<img src="/img/logos/igmo.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">International Gamma Mathematical Olympiad 2020 — <b>60th of over 2,000</b></p>
+          <p class="m">Instagram Math Community</p>
+          <p class="d">Scored 19/42 in Round 1 and advanced to Round 2.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">AMT<img src="https://amt.edu.au/wp-content/uploads/2018/12/cropped-favicon-192x192.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Australian Mathematics Competition 2020 — <b>Distinction</b></p>
+          <p class="m">Australian Maths Trust</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2020 (Open) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2019">
+      <h2 class="label year" id="y2019">2019</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">NUS<img src="https://upload.wikimedia.org/wikipedia/en/b/b9/NUS_coat_of_arms.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">23rd NUS Geography Challenge — <b>Top Performing School</b>, Application Question</p>
+          <p class="m">NUS Department of Geography and Geographical Society</p>
+          <p class="d">Creative component: <i>Cendol: Chronicling the Road of a ‘Singaporean’ Shaved Ice</i>.</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2019 (Open) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2019 (Senior) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2018">
+      <h2 class="label year" id="y2018">2018</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">CBS<img src="https://isomer-user-content.by.gov.sg/558/e07383c8-95ca-44a8-8d87-e56967201c20/High%20Resolution%20CBS%20Logo%20File%2001.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">National Young Shutterbugs 2018 — <b>Limelight Award</b></p>
+          <p class="m">Canberra Secondary School</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">ZB<img src="https://www.zbschools.sg/static/logo.7d7904fe.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t"><span lang="zh">全国编采比赛</span> (Create Your Own Newspaper Competition), Upper Secondary — <b>Third prize</b></p>
+          <p class="m">zbCOMMA <span lang="zh">早报逗号</span> and the Committee to Promote Chinese Language Learning</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">AMT<img src="https://amt.edu.au/wp-content/uploads/2018/12/cropped-favicon-192x192.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Australian Mathematics Competition 2018 — <b>Distinction</b></p>
+          <p class="m">Australian Maths Trust</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2018 (Senior) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">NUS<img src="https://upload.wikimedia.org/wikipedia/en/b/b9/NUS_coat_of_arms.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Statistics Poster Competition 2018</p>
+          <p class="m">National University of Singapore</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2017">
+      <h2 class="label year" id="y2017">2017</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">AMT<img src="https://amt.edu.au/wp-content/uploads/2018/12/cropped-favicon-192x192.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Australian Mathematics Competition 2017 — <b>Distinction</b></p>
+          <p class="m">Australian Maths Trust</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2017 (Junior) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2016">
+      <h2 class="label year" id="y2016">2016</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">XM<img src="https://upload.wikimedia.org/wikipedia/en/f/f4/Xinmin_Secondary_School_Crest.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Spelling Bee Competition — <b>Second place</b></p>
+          <p class="m">Xinmin Secondary School</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">SMS<img src="https://www.simonmarais.org/uploads/8/2/3/5/82358688/editor/smslogo_10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">Singapore Mathematical Olympiad 2016 (Junior) — <b>Bronze</b></p>
+          <p class="m">Singapore Mathematical Society</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2014">
+      <h2 class="label year" id="y2014">2014</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">ICAS<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/ICAS-Logo.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">UNSW Global ICAS Mathematics — <b>Distinction</b></p>
+          <p class="m">UNSW Global</p>
+        </li>
+        <li>
+          <span class="logo" aria-hidden="true">NUSH<img src="https://upload.wikimedia.org/wikipedia/en/8/85/NUSHS_Logo.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">National Mathematical Olympiad of Singapore (NMOS) 2014 — <b>Silver</b></p>
+          <p class="m">NUS High School of Mathematics and Science</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2013">
+      <h2 class="label year" id="y2013">2013</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">ICAS<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/ICAS-Logo.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">UNSW Global ICAS Mathematics — <b>High Distinction</b></p>
+          <p class="m">UNSW Global</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2012">
+      <h2 class="label year" id="y2012">2012</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">ICAS<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/ICAS-Logo.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">UNSW Global ICAS Mathematics — <b>High Distinction</b></p>
+          <p class="m">UNSW Global</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="y2011">
+      <h2 class="label year" id="y2011">2011</h2>
+      <ul class="body awards">
+        <li>
+          <span class="logo" aria-hidden="true">ICAS<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/ICAS-Logo.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+          <p class="t">UNSW Global ICAS Mathematics — <b>Distinction</b></p>
+          <p class="m">UNSW Global</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <footer class="body foot"><span>© 2026 Thang Pang Ern</span></footer>
+  </div>
+
+</div>
+</body>
+</html>
