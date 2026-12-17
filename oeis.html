@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEIS Contributions — Thang Pang Ern</title>
+<meta name="description" content="Thang Pang Ern's contributions to the On-Line Encyclopedia of Integer Sequences (OEIS).">
+<meta name="author" content="Thang Pang Ern">
+<meta property="og:title" content="OEIS Contributions — Thang Pang Ern">
+<meta property="og:description" content="Sequences authored and properties contributed to the On-Line Encyclopedia of Integer Sequences.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* Same maths setup as the homepage: TeX Gyre Termes, the look of mathptmx. */
+window.MathJax = {
+  tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  output: { font: "mathjax-termes" },
+  startup: { elements: ["#main"] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js"></script>
+<style>
+/* ==========================================================================
+   Thang Pang Ern — OEIS contributions
+   Same system as the homepage: labels (here, dates) in a narrow column on
+   the left, content to their right. Times, black on white, links blue.
+   ========================================================================== */
+
+:root {
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000;
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
+  --label: clamp(9rem, 20vw, 14rem);
+  --gap:   2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+/* --- layout -------------------------------------------------------------- */
+
+.page { position: relative; max-width: calc(50.5rem + var(--label)); margin: 0 auto; padding: 2rem 1.5rem 0; }
+
+.row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
+
+.label {
+  flex: 0 0 var(--label);
+  margin: 0;
+  text-align: right;
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.body {
+  flex: 999 1 20rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 3.5rem;
+}
+
+.label.at-text { padding-top: .25rem; }
+
+/* --- navigation ---------------------------------------------------------- */
+
+.nav {
+  display: flex; flex-wrap: wrap; gap: 0 1.75rem;
+  font-size: .9375rem;
+  padding-bottom: 5rem;
+}
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+
+/* --- heading ------------------------------------------------------------- */
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.intro { margin: 1rem 0 0; max-width: 34rem; text-wrap: pretty; }
+.head { padding-bottom: 3.5rem; }
+
+/* --- entries ------------------------------------------------------------- */
+
+.entry { padding-bottom: 2rem; }
+.entry p { margin: 0; text-wrap: pretty; }
+.entry .seq a { font-weight: 700; }
+.entry .prop { margin-top: .35rem; }
+.entry .with { margin-top: .35rem; }
+
+mjx-container[display="true"] { margin: .6em 0 !important; overflow-x: auto; overflow-y: hidden; }
+
+.foot { font-size: .875rem; color: var(--muted); padding-top: 1.5rem; padding-bottom: 3rem; }
+
+/* --- phones -------------------------------------------------------------- */
+
+@media (max-width: 540px) {
+  :root { --gap: 1.25rem; }
+  .label { flex-basis: 100%; text-align: left; padding: 0 0 .3rem !important; }
+  .label:empty { display: none; }
+  .nav { padding-bottom: 3rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <nav class="body nav" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/awards">Awards</a>
+      <a href="/creatives">Creatives</a>
+      <a href="/notes">Notes</a>
+      <a href="/book_recommendations">Books</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <div class="row">
+      <div class="label" aria-hidden="true"></div>
+      <header class="body head">
+        <h1>Contributions to the OEIS</h1>
+        <p class="intro">Sequences I have authored, and properties I have contributed to existing entries, in the <a href="https://oeis.org/">On-Line Encyclopedia of Integer Sequences</a>. Newest first.</p>
+      </header>
+    </div>
+
+    <!-- Newest first. Math is LaTeX between $...$ (inline) or \[...\] (display) -->
+
+    <div class="row">
+      <p class="label at-text">Oct 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A028347">A028347</a>: $a(n)=n^2-4$.</p>
+        <p class="prop"><i>Contributed the following property:</i> For $n\ge 1$, $a(n+1)$ is the minimum number of non-overlapping rectangular tiles, with sides on grid lines, which can be placed on an $n^2\times n^2$ grid of unit squares so that each row and each column contains exactly one uncovered unit square. The case $n=45$, i.e. $a(46)=2112$, is Problem 6 of the 2025 International Mathematical Olympiad ($2025\times 2025$ grid).</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Aug 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A396925">A396925</a>: Numbers $k$ which have a divisor $d$ such that $d^2&lt;k$ and $\phi(d)=\phi(k/d)$, where $\phi$ denotes Euler's totient function.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jul 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A195055">A195055</a>: Decimal expansion of $\dfrac{\pi^2}{3}$.</p>
+        <p class="prop"><i>Contributed the following property:</i> equals \[\sum_{n=1}^{\infty}\frac{H(n)}{T(n)},\] where $H(n)$ is the $n^\text{th}$ harmonic number and $T(n)$ is the $n^\text{th}$ triangular number.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jul 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A062119">A062119</a>: $a(n)=n!\,(n-1)$.</p>
+        <p class="prop"><i>Contributed the following property:</i> equals \[\left(\sum_{k=1}^{\infty}\prod_{i=1}^{n}\frac{1}{k+i}\right)^{-1}.\]</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jul 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A397310">A397310</a>: Decimal expansion of $\displaystyle\int_{0}^{\pi}\cos(\cos x)\,dx$.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jul 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A069998">A069998</a>: Decimal expansion of $\displaystyle\sqrt{\frac{\pi}{2}}$.</p>
+        <p class="prop"><i>Contributed the following property:</i> equals $\displaystyle\int_{0}^{\infty}\frac{\sin(x^2)}{x^2}\,dx$.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">May 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A039686">A039686</a>: Squares which are the concatenation of two nonzero squares.</p>
+        <p class="prop"><i>Contributed the following property:</i> the sequence is infinite because it contains $49\cdot 10^{2i}$ for $i\ge 0$, since $(7\cdot 10^i)^2$ can be split into the initial $4$ and $9\cdot 10^{2i}$, with square root $3\cdot 10^i$.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Apr 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A395338">A395338</a>: Primes whose square is a concatenation of exactly 2 distinct strictly increasing nonzero squares.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Feb 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A342316">A342316</a>: Decimal expansion of $\dfrac{\pi}{2}-\log 2$.</p>
+        <p class="prop"><i>Contributed the following property:</i> equals \[\int_{1}^{\infty}\log\left(1+\frac{1}{x^2}\right)dx.\]</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jan 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A392834">A392834</a>: Time taken to get $n$ people from one side of a bridge to the other where (a) the only flashlight must be carried when crossing; (b) at most three people may cross at the same time; (c) a group crosses at the speed of the slowest member; and (d) the $k^\text{th}$ person requires $k$ seconds to cross the bridge.</p>
+        <p class="with">With Gerard Sayson.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="label at-text">Jan 2026</p>
+      <div class="body entry">
+        <p class="seq"><a href="https://oeis.org/A392835">A392835</a>: Number of ordered pairs $(i,j)$ with $1\le i,j\le n$ such that $\gcd(i+j,ij)=\gcd(i,j)$.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <footer class="body foot"><span>© 2026 Thang Pang Ern</span></footer>
+  </div>
+
+</div>
+</body>
+</html>
