@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evil Math Papers — Thang Pang Ern</title>
+<meta name="description" content="Evil Math Papers by Thang Pang Ern, for O-Level, H2 and H3 Mathematics.">
+<meta name="author" content="Thang Pang Ern">
+<meta property="og:title" content="Evil Math Papers — Thang Pang Ern">
+<meta property="og:description" content="Evil Math Papers for O-Level, H2 and H3 Mathematics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+/* ==========================================================================
+   Thang Pang Ern — Evil Math Papers
+   Same system as the homepage: labels in a narrow column on the left,
+   content to their right. Black on white, links blue.
+   ========================================================================== */
+
+:root {
+  --paper:  #FFFFFF;
+  --ink:    #000000;
+  --muted:  #000000;
+  --link:   #0645AD;
+  --link-underline: rgba(6, 69, 173, .35);
+  --label: clamp(9rem, 20vw, 14rem);
+  --gap:   2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "TeX Gyre Termes", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--link-underline);
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+/* --- layout -------------------------------------------------------------- */
+
+.page { position: relative; max-width: calc(50.5rem + var(--label)); margin: 0 auto; padding: 2rem 1.5rem 0; }
+
+.row { display: flex; flex-wrap: wrap; column-gap: var(--gap); }
+
+.label {
+  flex: 0 0 var(--label);
+  margin: 0;
+  text-align: right;
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.body {
+  flex: 999 1 20rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 3.5rem;
+}
+
+/* --- navigation ---------------------------------------------------------- */
+
+.nav {
+  display: flex; flex-wrap: wrap; gap: 0 1.75rem;
+  font-size: .9375rem;
+  padding-bottom: 5rem;
+}
+.nav a { padding: .7rem 0; text-decoration: none; }
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-underline);
+}
+
+/* --- heading ------------------------------------------------------------- */
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.head { padding-bottom: 3.5rem; }
+
+/* --- papers -------------------------------------------------------------- */
+
+.label.at-links { padding-top: .6rem; }
+.papers { list-style: none; }
+.papers a { display: inline-block; padding: .35rem 0; }
+.papers .none { padding: .35rem 0; }
+
+[hidden] { display: none !important; }
+
+/* --- filter: plain text buttons, the chosen one underlined like the nav --- */
+
+.filter { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-bottom: 2.5rem; }
+.filter button {
+  margin: 0; padding: .6rem 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .9375rem; text-align: left;
+  color: var(--link);
+  text-underline-offset: .2em;
+}
+.filter button:hover { text-decoration: underline 1px var(--link-underline); }
+.filter button[aria-pressed="true"] { color: var(--ink); text-decoration: underline 1px currentColor; }
+
+.foot { font-size: .875rem; color: var(--muted); padding-top: 1.5rem; padding-bottom: 3rem; }
+
+/* --- phones -------------------------------------------------------------- */
+
+@media (max-width: 540px) {
+  :root { --gap: 1.25rem; }
+  .label { flex-basis: 100%; text-align: left; padding: 0 0 .3rem !important; }
+  .label:empty { display: none; }
+  .nav { padding-bottom: 3rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <nav class="body nav" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/awards">Awards</a>
+      <a href="/creatives">Creatives</a>
+      <a href="/notes">Notes</a>
+      <a href="/book_recommendations">Books</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <div class="row">
+      <div class="label" aria-hidden="true"></div>
+      <header class="body head">
+        <h1>Evil Math Papers</h1>
+      </header>
+    </div>
+
+    <div class="row" id="filter" hidden>
+      <p class="label at-links" id="h-filter">Filter</p>
+      <div class="body filter" role="group" aria-labelledby="h-filter">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="o-level-mathematics" aria-pressed="false">O-Level Mathematics</button>
+        <button type="button" data-filter="o-level-additional-mathematics" aria-pressed="false">O-Level Additional Mathematics</button>
+        <button type="button" data-filter="h2-mathematics" aria-pressed="false">H2 Mathematics</button>
+        <button type="button" data-filter="h2-further-mathematics" aria-pressed="false">H2 Further Mathematics</button>
+        <button type="button" data-filter="h3-mathematics" aria-pressed="false">H3 Mathematics</button>
+      </div>
+    </div>
+
+    <!-- One section per level. The PDFs live in /NEW/Evil Papers/.
+         To add a paper, put an <li> with its link under the right level; if that
+         level was empty, delete its "No papers yet." line and the word "hidden". -->
+
+    <section class="row" data-level="o-level-mathematics" aria-labelledby="h-1">
+      <h2 class="label at-links" id="h-1">O-Level Mathematics</h2>
+      <ul class="body papers">
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%201.pdf">Paper 1 Set 1</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%202.pdf">Paper 1 Set 2</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%203.pdf">Paper 1 Set 3</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%204.pdf">Paper 1 Set 4</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%205.pdf">Paper 1 Set 5</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%206.pdf">Paper 1 Set 6</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%207.pdf">Paper 1 Set 7</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%208.pdf">Paper 1 Set 8</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%209.pdf">Paper 1 Set 9</a></li>
+        <li><a href="/NEW/Evil%20Papers/Evil%20Mathematics%20Paper%201%20Set%2010.pdf">Paper 1 Set 10</a></li>
+      </ul>
+    </section>
+
+    <section class="row" data-level="o-level-additional-mathematics" aria-labelledby="h-2" hidden>
+      <h2 class="label at-links" id="h-2">O-Level Additional Mathematics</h2>
+      <ul class="body papers">
+        <li class="none">No papers yet.</li>
+      </ul>
+    </section>
+
+    <section class="row" data-level="h2-mathematics" aria-labelledby="h-3" hidden>
+      <h2 class="label at-links" id="h-3">H2 Mathematics</h2>
+      <ul class="body papers">
+        <li class="none">No papers yet.</li>
+      </ul>
+    </section>
+
+    <section class="row" data-level="h2-further-mathematics" aria-labelledby="h-4" hidden>
+      <h2 class="label at-links" id="h-4">H2 Further Mathematics</h2>
+      <ul class="body papers">
+        <li class="none">No papers yet.</li>
+      </ul>
+    </section>
+
+    <section class="row" data-level="h3-mathematics" aria-labelledby="h-5" hidden>
+      <h2 class="label at-links" id="h-5">H3 Mathematics</h2>
+      <ul class="body papers">
+        <li class="none">No papers yet.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div class="row">
+    <div class="label" aria-hidden="true"></div>
+    <footer class="body foot"><span>© 2026 Thang Pang Ern</span></footer>
+  </div>
+
+</div>
+<script>
+/* Shows one level at a time. "All" leaves out the levels with no papers yet.
+   The choice goes in the address, e.g. /evil_math_papers.html#h2-mathematics */
+(function () {
+  var buttons = document.querySelectorAll("[data-filter]");
+  var sections = document.querySelectorAll("[data-level]");
+
+  function show(level) {
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.filter === level));
+    });
+    sections.forEach(function (s) {
+      s.hidden = level === "all" ? !s.querySelector("a") : s.dataset.level !== level;
+    });
+  }
+
+  function fromAddress() {
+    var level = location.hash.slice(1);
+    if (!level) { show("all"); return; }
+    buttons.forEach(function (b) { if (b.dataset.filter === level) show(level); });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var level = b.dataset.filter;
+      show(level);
+      history.replaceState(null, "", level === "all" ? location.pathname : "#" + level);
+    });
+  });
+
+  document.getElementById("filter").hidden = false;
+  window.addEventListener("hashchange", fromAddress);
+  fromAddress();
+})();
+</script>
+</body>
+</html>
