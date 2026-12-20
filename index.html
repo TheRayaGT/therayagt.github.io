@@ -72,12 +72,10 @@ body {
 
 a {
   color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
   text-underline-offset: .2em;
-  text-decoration-color: var(--link-underline);
 }
-a:hover { text-decoration-color: currentColor; }
+a:where(:hover) { text-decoration: underline 1px; } /* underlined only under the pointer */
 
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
@@ -147,11 +145,7 @@ a:hover { text-decoration-color: currentColor; }
   text-decoration-thickness: 1px;
   text-decoration-color: var(--link-underline);
 }
-.nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: currentColor;
-}
+.nav a[aria-current="page"] { color: var(--ink); text-decoration: none; } /* the page you are on: black */
 
 /* --- hero ---------------------------------------------------------------- */
 
@@ -224,8 +218,7 @@ h1 {
 
 .docs { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-bottom: 3rem; }
 .docs a { padding: .6rem 0; }
-.docs .evil { color: #8B0000; text-decoration-color: rgba(139, 0, 0, .35); }
-.docs .evil:hover { text-decoration-color: currentColor; }
+.docs .evil { color: #8B0000; }
 .docs .interview { flex: 0 0 100%; max-width: 34rem; margin-top: .9rem; }
 .docs .interview p { margin: 0; text-wrap: pretty; }
 .docs .interview .links { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: .2rem; }
