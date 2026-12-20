@@ -56,12 +56,10 @@ body {
 
 a {
   color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
   text-underline-offset: .2em;
-  text-decoration-color: var(--link-underline);
 }
-a:hover { text-decoration-color: currentColor; }
+a:where(:hover) { text-decoration: underline 1px; } /* underlined only under the pointer */
 
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
