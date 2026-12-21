@@ -108,9 +108,11 @@ h1 {
 /* --- papers -------------------------------------------------------------- */
 
 .label.at-links { padding-top: .6rem; }
-.papers { list-style: none; }
+.papers { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1.5rem; }
+.group .papers { margin: 0; padding: 0; }
+.group .papers + .papers { margin-top: 1.5rem; }
 .papers a { display: inline-block; padding: .35rem 0; }
-.papers .none { padding: .35rem 0; }
+.papers .none { padding: .35rem 0; grid-column: 1 / -1; }
 
 [hidden] { display: none !important; }
 
@@ -127,6 +129,11 @@ h1 {
 .filter button[aria-pressed="true"] { color: var(--ink); text-decoration: none; }
 
 .foot { font-size: .875rem; color: var(--muted); padding-top: 1.5rem; padding-bottom: 3rem; }
+
+/* --- fewer papers per row on narrower screens --- */
+
+@media (max-width: 860px) { .papers { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 680px) { .papers { grid-template-columns: repeat(2, 1fr); } }
 
 /* --- phones -------------------------------------------------------------- */
 
@@ -212,11 +219,36 @@ h1 {
       </ul>
     </section>
 
-    <section class="row" data-level="h2-mathematics" aria-labelledby="h-3" hidden>
+    <section class="row" data-level="h2-mathematics" aria-labelledby="h-3">
       <h2 class="label at-links" id="h-3">H2 Mathematics</h2>
-      <ul class="body papers">
-        <li class="none">No papers yet.</li>
-      </ul>
+      <div class="body group">
+        <ul class="papers">
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%201.pdf">Paper 1 Set 1</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%202.pdf">Paper 1 Set 2</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%203.pdf">Paper 1 Set 3</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%204.pdf">Paper 1 Set 4</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%205.pdf">Paper 1 Set 5</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%206.pdf">Paper 1 Set 6</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%207.pdf">Paper 1 Set 7</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%208.pdf">Paper 1 Set 8</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%209.pdf">Paper 1 Set 9</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%2010.pdf">Paper 1 Set 10</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%201%20Set%2011.pdf">Paper 1 Set 11</a></li>
+        </ul>
+        <ul class="papers">
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%201.pdf">Paper 2 Set 1</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%202.pdf">Paper 2 Set 2</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%203.pdf">Paper 2 Set 3</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%204.pdf">Paper 2 Set 4</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%205.pdf">Paper 2 Set 5</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%206.pdf">Paper 2 Set 6</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%207.pdf">Paper 2 Set 7</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%208.pdf">Paper 2 Set 8</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%209.pdf">Paper 2 Set 9</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%2010.pdf">Paper 2 Set 10</a></li>
+          <li><a href="/NEW/Evil%20Papers/Evil%20H2%20Mathematics%20Paper%202%20Set%2011.pdf">Paper 2 Set 11</a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="row" data-level="h2-further-mathematics" aria-labelledby="h-4" hidden>
