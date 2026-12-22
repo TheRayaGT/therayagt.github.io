@@ -30,8 +30,10 @@
   --lose:#d70015;
   --push:#6e6e73;
   --shadow:0 8px 30px rgba(0,0,0,.055);
-  --radius:22px;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --radius:26px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --spring:cubic-bezier(.34,1.24,.64,1);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -57,7 +59,7 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;min-width:320px;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;min-width:320px;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .45s var(--ease),color .45s var(--ease)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -76,39 +78,47 @@ button:disabled{cursor:default}
 .nav-links a:hover{color:var(--ink)}
 .nav-actions{margin-left:auto;display:flex;align-items:center;gap:15px}
 .nav-count{font-size:12px;color:var(--ink-2);white-space:nowrap}
-.nav-reset{border:0;background:transparent;padding:6px 0;color:var(--ink-2);font-size:12px;transition:color .2s ease}
-.nav-reset:hover{color:var(--ink)}
-.icon-btn{width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink-2);font-size:19px;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}
-.icon-btn:hover{background:var(--panel-subtle);color:var(--ink);transform:rotate(8deg)}
-.sound-icon{width:18px;height:18px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn{width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink-2);line-height:1;transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .4s var(--spring)}
+.icon-btn:hover{background:var(--panel-subtle);border-color:var(--line);color:var(--ink);transform:scale(1.06)}
+.icon-btn:active{transform:scale(.9)}
+.morph-icon{width:18px;height:18px;overflow:visible}
+.sound-icon{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .sound-icon .speaker{fill:currentColor;stroke:none}
-.sound-slash{display:none}
-.icon-btn.muted .sound-wave{display:none}
-.icon-btn.muted .sound-slash{display:block}
-.icon-btn:not(.muted) .sound-wave{display:block}
-.hero-hint{color:var(--ink-2);font-size:12px}
+.sound-wave,.sound-slash,.theme-moon,.theme-sun,.sun-rays{transform-origin:center;transition:opacity .32s var(--ease),transform .48s var(--spring)}
+.icon-btn.muted .sound-wave{opacity:0;transform:scale(.55) rotate(-18deg)}
+.icon-btn.muted .sound-slash{opacity:1;transform:scale(1) rotate(0)}
+.icon-btn:not(.muted) .sound-wave{opacity:1;transform:scale(1) rotate(0)}
+.icon-btn:not(.muted) .sound-slash{opacity:0;transform:scale(.55) rotate(18deg)}
+.theme-icon{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s var(--spring)}
+.theme-sun,.sun-rays{opacity:0;transform:scale(.45) rotate(-30deg)}
+.theme-moon{opacity:1;transform:scale(1) rotate(0);fill:currentColor;stroke:none}
+#themeToggle[aria-label="Switch to light mode"] .theme-icon{transform:rotate(180deg)}
+#themeToggle[aria-label="Switch to light mode"] .theme-moon{opacity:0;transform:scale(.45) rotate(30deg)}
+#themeToggle[aria-label="Switch to light mode"] .theme-sun,#themeToggle[aria-label="Switch to light mode"] .sun-rays{opacity:1;transform:scale(1) rotate(0)}
+.btn-icon{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring)}
+.btn:hover .btn-icon{transform:translateX(1px) scale(1.06)}
+#resetBtn:hover .btn-icon{transform:rotate(-35deg)}
 
 
-.wrap{max-width:1320px;margin:0 auto;padding:0 32px 48px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:42px 0 28px;animation:sectionIn .65s cubic-bezier(.22,.61,.36,1) both}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px 56px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:48px 0 34px;animation:sectionIn .65s var(--ease) both}
 .eyebrow{margin:0;color:var(--ink-2);font-size:10px;font-weight:600;letter-spacing:.13em;line-height:1.3;text-transform:uppercase}
-.hero h1{margin:10px 0 11px;font-size:clamp(48px,5.2vw,68px);font-weight:700;letter-spacing:-.075em;line-height:.98}
-.hero-subtitle{max-width:520px;margin:0;color:var(--ink-2);font-size:19px;letter-spacing:-.025em;line-height:1.3}
-.hero-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:19px;padding-bottom:3px}
+.hero h1{margin:0;font-size:clamp(48px,5.2vw,68px);font-weight:700;letter-spacing:-.065em;line-height:1.02}
+.hero-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-bottom:3px}
 .text-link{display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-size:14px;white-space:nowrap}
 .text-link span{font-size:17px;transition:transform .2s ease}
 .text-link:hover span{transform:translate(2px,-2px)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:999px;padding:10px 17px;background:var(--panel-subtle);color:var(--ink);font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,opacity .2s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0) scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:10px 17px;background:var(--panel-subtle);color:var(--ink);font-size:13px;font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease),transform .35s var(--spring),opacity .2s ease}
+.btn:hover{transform:translateY(-1px) scale(1.015)}
+.btn:active{transform:translateY(0) scale(.96)}
 .btn.primary{background:var(--blue);color:#fff}
-.btn.primary:hover{background:var(--blue-hover);box-shadow:0 4px 12px rgba(0,113,227,.2)}
+.btn.primary:hover{background:var(--blue-hover);box-shadow:0 6px 18px rgba(0,113,227,.24)}
 .btn.secondary{background:var(--blue-soft);color:var(--blue)}
 .btn.ghost{border-color:var(--line);background:transparent;color:var(--ink-2)}
 .btn.ghost:hover{background:var(--panel-subtle);color:var(--ink)}
-.btn.large{padding:14px 22px;font-size:15px}
-.btn.small{padding:7px 11px;border-radius:9px;font-size:11px}
+.btn.large{min-height:46px;padding:13px 20px;font-size:14px}
+.btn.small{padding:7px 11px;border-radius:999px;font-size:11px}
 .btn:disabled{opacity:.4;transform:none;box-shadow:none}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
 .btn[aria-pressed="true"]:hover{background:var(--ink)}
@@ -123,7 +133,8 @@ button:disabled{cursor:default}
 .bank-block.win-flash{animation:bankWinBlock .85s ease-out}
 .bank-block.loss-flash{animation:bankLossBlock .85s ease-out}
 .bank-currency{color:var(--ink-3);font-size:11px;font-weight:500;letter-spacing:.08em}
-.bank-sub{margin:13px 0 0;color:var(--ink-2);font-size:12px}
+.bank-label{display:flex;align-items:center;gap:7px}
+.bank-label svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .overview-right{display:flex;align-items:center;padding:24px 26px}
 .stats{width:100%}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
@@ -139,7 +150,6 @@ button:disabled{cursor:default}
 .tables-section{margin-top:36px;animation:sectionIn .7s .13s cubic-bezier(.22,.61,.36,1) both}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
 .section-head h2{margin:6px 0 0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.08}
-.section-meta{color:var(--ink-2);font-size:12px;text-align:right}
 .tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px;align-items:start}
 .table{min-width:0;display:flex;flex-direction:column}
 .table.enter{animation:tableIn .6s calc(var(--table-index)*85ms) cubic-bezier(.22,.61,.36,1) both}
@@ -170,11 +180,12 @@ button:disabled{cursor:default}
 .cards{display:flex;align-items:center;min-height:76px;padding-right:27px}
 .card{position:relative;flex:none;width:52px;height:74px;margin-right:-27px;border-radius:8px;background:var(--card);color:var(--card-black);box-shadow:0 3px 7px rgba(0,0,0,.24);font-family:var(--sans);font-weight:600;transform-style:preserve-3d}
 .card .r{position:absolute;top:5px;left:7px;font-size:16px;letter-spacing:-.04em;line-height:1}
-.card .s{position:absolute;top:23px;left:7px;font-size:14px;line-height:1}
-.card .c{position:absolute;right:7px;bottom:5px;font-size:26px;font-weight:400;line-height:1}
+.card .s{position:absolute;top:23px;left:7px;width:14px;height:14px;fill:currentColor}
+.card .c{position:absolute;right:7px;bottom:5px;width:25px;height:25px;fill:currentColor}
 .card.red{color:var(--card-red)}
 .card.back{display:grid;place-items:center;border:4px solid #fff;background-color:#1976c9;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(0,44,102,.16) 0 1px,transparent 1px 5px)}
-.back-mark{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(255,255,255,.65);border-radius:50%;color:#fff;font-size:14px;font-weight:400}
+.back-mark{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(255,255,255,.65);border-radius:50%;color:#fff}
+.back-mark svg{width:13px;height:13px;fill:currentColor}
 .card.new{animation:dealIn .46s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--deal-delay,0ms)}
 .card.flip{animation:flipIn .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--deal-delay,0ms)}
 .bet{display:inline-flex;align-items:center;gap:6px;color:#e1f0e9;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -186,14 +197,17 @@ button:disabled{cursor:default}
 .note{position:absolute;right:12px;bottom:7px;left:12px;overflow:hidden;color:rgba(231,244,239,.68);font-size:10px;line-height:1.3;text-align:center;text-overflow:ellipsis;white-space:nowrap}
 .empty{margin:auto;color:rgba(231,244,239,.52);font-size:13px;letter-spacing:-.01em;text-align:center}
 
-.ctrl{min-height:198px;padding:16px;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;background:var(--panel);box-shadow:var(--shadow)}
+.ctrl{min-height:198px;padding:16px;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;background:var(--panel);box-shadow:var(--shadow);animation:controlMorph .4s var(--ease) both;transition:background-color .45s var(--ease),border-color .45s var(--ease)}
 .msg{min-height:17px;margin:0 0 11px;color:var(--ink-2);font-size:12px;line-height:1.4}
 .msg b{color:var(--ink);font-weight:600}
 .bet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
 .control-label{display:block;color:var(--ink-2);font-size:11px;line-height:1.2}
 .bet-total{display:block;margin-top:2px;color:var(--ink);font-size:25px;font-weight:650;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
 .bet-heading>.btn{padding:10px 18px;font-size:12px}
-.bet-stack{display:flex;align-items:center;min-height:43px;max-width:100%;padding:4px 3px 5px;overflow:hidden}
+.bet-stack{position:relative;display:flex;align-items:center;min-height:43px;max-width:100%;padding:4px 3px 5px;overflow:hidden}
+.merge-layer{position:absolute;z-index:120;top:4px;left:3px;display:flex;align-items:center;pointer-events:none}
+.merge-source{animation:chipMergeSource .5s var(--ease) both;animation-delay:var(--merge-delay,0ms)}
+.merge-target{pointer-events:none;animation:chipMergeTarget .5s var(--spring) both}
 .stack-empty{color:var(--ink-3);font-size:12px}
 .stack-more{flex:none;margin-right:5px;color:var(--ink-2);font-size:10px;font-variant-numeric:tabular-nums}
 .chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
@@ -216,8 +230,7 @@ button:disabled{cursor:default}
 .acts .btn:not(.primary){background:var(--panel-subtle)}
 .err{margin:10px 0 0;color:var(--lose);font-size:11px;line-height:1.4}
 
-.footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:25px 2px 0;color:var(--ink-3);font-size:11px}
-
+@keyframes controlMorph{from{opacity:.55;transform:translateY(5px) scale(.985);border-radius:0 0 18px 18px}to{opacity:1;transform:translateY(0) scale(1);border-radius:0 0 22px 22px}}
 @keyframes sectionIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes tableIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes dealIn{from{opacity:0;transform:translate3d(-22px,-48px,0) rotate(-8deg) scale(.92)}to{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
@@ -231,6 +244,8 @@ button:disabled{cursor:default}
 @keyframes chipAdd{from{opacity:0;transform:translateY(12px) scale(.58) rotate(-12deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 @keyframes chipRemove{from{opacity:1;transform:translateY(0) scale(1) rotate(0)}to{opacity:0;transform:translateY(-16px) scale(.62) rotate(10deg)}}
 @keyframes chipCollapse{0%,62%{width:35px;margin-left:var(--stack-margin,-10px);border-width:1px}100%{width:0;margin-left:0;border-width:0}}
+@keyframes chipMergeSource{0%,30%{opacity:1;transform:translateX(0) translateY(0) scale(1) rotate(0)}82%{opacity:.72}100%{opacity:0;transform:translateX(var(--merge-dx,0)) translateY(-2px) scale(.3) rotate(12deg)}}
+@keyframes chipMergeTarget{0%,43%{opacity:0;transform:scale(.48)}72%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
 .chip-added{animation:chipAdd .38s cubic-bezier(.22,.61,.36,1) both}
 .chip-removed{pointer-events:none;animation:chipRemove .4s ease both,chipCollapse .4s ease both}
 @keyframes chipGlow{0%,100%{box-shadow:0 1px 2px rgba(0,0,0,.2)}50%{box-shadow:0 0 0 4px rgba(178,212,245,.18),0 1px 2px rgba(0,0,0,.2)}}
@@ -252,18 +267,17 @@ button:disabled{cursor:default}
   .nav-links,.nav-count{display:none}
   .nav-actions{gap:11px}
   .hero h1{font-size:58px}
-  .hero-subtitle{font-size:19px}
   .tables{grid-template-columns:1fr}
   .section-head h2{font-size:28px}
-  .section-meta{max-width:145px;line-height:1.4}
   .overview-right{padding:23px 21px}
   .bank-block{padding:25px 21px}
 }
 @media (max-width:430px){
-  .hero{padding-top:43px;padding-bottom:34px}
-  .hero h1{font-size:52px}
-  .hero-actions{gap:15px}
-  .hero-actions .btn.large{width:100%}
+  .hero{padding-top:40px;padding-bottom:30px}
+  .hero h1{font-size:48px}
+  .hero-actions{display:flex;flex-wrap:nowrap;gap:9px;width:100%}
+  .hero-actions .btn.large{min-width:0;flex:1 1 0;min-height:44px;padding:12px 10px;font-size:12px}
+  .hero-actions .btn-icon{width:14px;height:14px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:380px){
@@ -296,11 +310,16 @@ button:disabled{cursor:default}
     <div class="nav-links"><a href="#tables">Tables</a></div>
     <div class="nav-actions">
       <span class="nav-count">3 tables · 1 bank</span>
-      <button class="nav-reset" id="resetBtn" type="button">Reset bank</button>
       <button class="icon-btn muted" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on">
-        <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3.5 9.5v5h3l4.5 3.4V6.1l-4.5 3.4h-3Z"/><path class="sound-wave" d="M14 9a4.2 4.2 0 0 1 0 6M16.7 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sound-slash" d="m15 9 5 6m0-6-5 6"/></svg>
+        <svg class="sound-icon morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3.5 9.5v5h3l4.5 3.4V6.1l-4.5 3.4h-3Z"/><g class="sound-wave"><path d="M14 9a4.2 4.2 0 0 1 0 6"/><path d="M16.7 6.8a7.4 7.4 0 0 1 0 10.4"/></g><g class="sound-slash"><path d="m15 9 5 6"/><path d="m20 9-5 6"/></g></svg>
       </button>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span id="themeIcon" aria-hidden="true">☾</span></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon morph-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun-rays"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g>
+          <path class="theme-moon" d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/>
+          <circle class="theme-sun" cx="12" cy="12" r="4.2"/>
+        </svg>
+      </button>
     </div>
   </div>
 </nav>
@@ -308,21 +327,18 @@ button:disabled{cursor:default}
 <div class="wrap" id="top">
   <header class="hero">
     <div>
-      <p class="eyebrow">Blackjack / six-deck shoes</p>
       <h1>Play your hand.</h1>
-      <p class="hero-subtitle">Three tables. One bank. Your next move, clearly laid out.</p>
     </div>
     <div class="hero-actions">
-      <button class="btn primary large" id="dealAll" type="button">Deal all bets <span aria-hidden="true">→</span></button>
-      <span class="hero-hint">Build your bet with chips.</span>
+      <button class="btn primary large" id="dealAll" type="button"><span>Deal all bets</span><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="btn primary large" id="resetBtn" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.3A7.5 7.5 0 1 1 4.6 15M4.5 4.5v4.8h4.8"/></svg><span>Reset bank</span></button>
     </div>
   </header>
 
   <section class="overview" aria-label="Session overview">
     <div class="bank-block" id="bankBlock">
-      <p class="eyebrow">Available bank</p>
+      <p class="eyebrow bank-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M16 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v11M15 11h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></svg><span>Available bank</span></p>
       <div class="bank-line" id="bankLine"><span class="bank-value" id="bank" aria-live="polite">$1,000</span><span class="bank-currency">USD</span></div>
-      <p class="bank-sub">Shared across all three tables</p>
     </div>
     <div class="overview-right"><div class="stats" id="stats"></div></div>
   </section>
@@ -331,17 +347,33 @@ button:disabled{cursor:default}
   <section class="tables-section" aria-labelledby="tables-heading">
     <div class="section-head">
       <div><p class="eyebrow">The floor</p><h2 id="tables-heading">Tables</h2></div>
-      <span class="section-meta">Play up to 3 tables<br>at your own pace</span>
     </div>
     <main class="tables" id="tables"></main>
   </section>
-  <footer class="footer"><span>Blackjack, thoughtfully played.</span><span>For entertainment only · No real money</span></footer>
 </div>
 
 <script>
 const START=1000, DECKS=6, NT=3, KEY='bj-tables-v1', OLD_KEY='bj-five-tables-v1';
 const SUITS=['♠','♥','♦','♣'], RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const CHIP_VALUES=[1,5,25,100,500,1000], SOUND_KEY='bj-sound-v1';
+const ICON_PATHS={
+  deal:'<path d="m9 6 6 6-6 6"/>',
+  hit:'<path d="M12 5v14M5 12h14"/>',
+  stand:'<path d="M7.5 12.5V7a1.3 1.3 0 0 1 2.6 0v4-6a1.3 1.3 0 0 1 2.6 0v6-5a1.3 1.3 0 0 1 2.6 0v5-3a1.3 1.3 0 0 1 2.6 0v6.5l1-2a1.4 1.4 0 0 1 2.3 1.2l-2 5.4a4.5 4.5 0 0 1-4.2 2.9h-1.2a5.5 5.5 0 0 1-5.5-5.5v-4Z"/>',
+  double:'<path d="m7 17 10-10M8 7h9v9"/>',
+  split:'<path d="M7 4v4c0 2 2 3 5 3h6m-3-3 3 3-3 3M7 20v-4c0-2 2-3 5-3"/>',
+  surrender:'<path d="M6 21V4m0 1h11l-2 4 2 4H6"/>',
+  insurance:'<path d="m12 3-7 3v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  decline:'<path d="m7 7 10 10M17 7 7 17"/>'
+};
+function icon(name){return `<svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]||''}</svg>`;}
+const SUIT_INFO={
+  '♠':{name:'spades',markup:'<path d="M12 2C9.3 6.4 4 9.7 4 14a4.5 4.5 0 0 0 7 3.8c-.2 1.5-.8 2.6-2 3.5V23h6v-1.7c-1.2-.9-1.8-2-2-3.5a4.5 4.5 0 0 0 7-3.8c0-4.3-5.3-7.6-8-12Z"/>'},
+  '♥':{name:'hearts',markup:'<path d="M12 21S3 15.6 3 8.9C3 4.2 8.7 2.5 12 6c3.3-3.5 9-1.8 9 2.9C21 15.6 12 21 12 21Z"/>'},
+  '♦':{name:'diamonds',markup:'<path d="m12 2 9 10-9 10-9-10 9-10Z"/>'},
+  '♣':{name:'clubs',markup:'<circle cx="12" cy="6.3" r="4.3"/><circle cx="7" cy="13" r="4.3"/><circle cx="17" cy="13" r="4.3"/><path d="M10.8 11h2.4c0 4.3.6 7.4 2.8 10.3V23H8v-1.7c2.2-2.9 2.8-6 2.8-10.3Z"/>'}
+};
+function suitSVG(suit,className){return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${SUIT_INFO[suit].markup}</svg>`;}
 let soundOn=false, audioCtx=null;
 let S, uid=0, seen=new Set(), shown=null;
 let seenResults=new Set(), shownResults=null, hasRendered=false;
@@ -467,8 +499,11 @@ function chipsFor(amount){
 }
 function getBetChips(t){return Array.isArray(t.betChips)?t.betChips:chipsFor(t.betAmt);}
 function syncBet(t){
-  t.betChips=getBetChips(t).map(v=>r2(+v)).filter(v=>Number.isFinite(v)&&v>0);
-  t.betAmt=r2(t.betChips.reduce((sum,v)=>sum+v,0));
+  const chips=getBetChips(t).map(v=>r2(+v)).filter(v=>Number.isFinite(v)&&v>0);
+  t.betAmt=r2(chips.reduce((sum,v)=>sum+v,0));
+  const compact=chipsFor(t.betAmt);
+  /* Keep the player's stack unless a smaller, exactly equivalent stack exists. */
+  t.betChips=compact.length<chips.length?compact:chips;
 }
 function chipClass(value){return value===1000?'c1k':CHIP_VALUES.includes(value)?'c'+value:'c-legacy';}
 function chipLabel(value){return value===1000?'1K':value%1?fmt(value).slice(1):String(value);}
@@ -479,17 +514,34 @@ function queueChipMotion(tableIndex,type,index,value){
   clearChipMotion();chipMotion={[tableIndex]:{type,index,value}};
   if(typeof setTimeout==='function')chipMotionTimer=setTimeout(()=>{chipMotion={};chipMotionTimer=0;render();},450);
 }
+function queueChipMerge(tableIndex,before,after){
+  clearChipMotion();
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced)return;
+  chipMotion={[tableIndex]:{type:'merge',before:before.slice(),after:after.slice()}};
+  if(typeof setTimeout==='function')chipMotionTimer=setTimeout(()=>{chipMotion={};chipMotionTimer=0;render();},560);
+}
 function chipStackHTML(values,interactive,tableIndex){
-  const motion=interactive?chipMotion[tableIndex]:null;
+  const motion=interactive?chipMotion[tableIndex]:null,merging=motion&&motion.type==='merge';
   if(!values.length&&!(motion&&motion.type==='remove'))return'<span class="stack-empty">No chips yet</span>';
   const entries=values.map((value,index)=>({value,index,ghost:false}));
   if(motion&&motion.type==='remove')entries.splice(Math.min(motion.index,entries.length),0,{value:motion.value,index:-1,ghost:true});
   const offset=Math.max(0,entries.length-12),visible=entries.slice(offset);
   const more=offset?`<span class="stack-more">+${offset}</span>`:'';
-  return more+visible.map((entry,j)=>{
+  let mergeLayer='';
+  if(merging){
+    const sources=(motion.before||[]).slice(-12),center=(sources.length-1)/2;
+    mergeLayer=`<span class="merge-layer" aria-hidden="true">${sources.map((value,j)=>{
+      const classes=['chip','stack-chip','merge-source',chipClass(value)];if(j===0)classes.push('first-chip');
+      const style=`--stack-index:${j};--stack-margin:${j===0?0:-10}px;--merge-dx:${(center-j)*25}px;--merge-delay:${j*3}ms`;
+      return`<span class="${classes.join(' ')}" style="${style}">${chipLabel(value)}</span>`;
+    }).join('')}</span>`;
+  }
+  return mergeLayer+more+visible.map((entry,j)=>{
     const label=chipLabel(entry.value),classes=['chip','stack-chip',chipClass(entry.value)];
     if(j===0)classes.push('first-chip');
     if(entry.ghost)classes.push('chip-removed');
+    else if(merging)classes.push('merge-target');
     else if(motion&&motion.type==='add'&&entry.index===motion.index)classes.push('chip-added');
     const style=`--stack-index:${j};--stack-margin:${j===0?0:-10}px`;
     if(entry.ghost)return`<span class="${classes.join(' ')}" style="${style}" aria-hidden="true">${label}</span>`;
@@ -500,7 +552,10 @@ function chipStackHTML(values,interactive,tableIndex){
 function addChip(i,value){
   const t=S.tables[i];if(t.phase!=='bet')return;syncBet(t);
   if(t.betAmt+value>S.bank+1e-9){t.err=`That chip would exceed your bank of ${fmt(S.bank)}.`;render();return;}
-  t.betChips.push(value);syncBet(t);t.err='';queueChipMotion(i,'add',t.betChips.length-1,value);sound('chip');save();render();
+  const before=t.betChips.concat(value);t.betChips=before;syncBet(t);t.err='';
+  if(t.betChips.length<before.length)queueChipMerge(i,before,t.betChips);
+  else queueChipMotion(i,'add',t.betChips.length-1,value);
+  sound('chip');save();render();
 }
 function removeChip(i,index){
   const t=S.tables[i];if(t.phase!=='bet')return;
@@ -522,8 +577,8 @@ function cardHTML(c,faceUp,delay){
   if(!faceUp)cls.push('back');else if(c.s==='♥'||c.s==='♦')cls.push('red');
   if(isNew)cls.push(flipping?'flip':'new');
   const st=isNew?` style="--deal-delay:${delay}ms"`:'';
-  return faceUp?`<div class="${cls.join(' ')}"${st} role="img" aria-label="${c.r} of ${c.s}"><span class="r">${c.r}</span><span class="s">${c.s}</span><span class="c">${c.s}</span></div>`
-               :`<div class="${cls.join(' ')}"${st} role="img" aria-label="Face-down card"><span class="back-mark" aria-hidden="true">♠</span></div>`;
+  return faceUp?`<div class="${cls.join(' ')}"${st} role="img" aria-label="${c.r} of ${SUIT_INFO[c.s].name}"><span class="r">${c.r}</span>${suitSVG(c.s,'s')}${suitSVG(c.s,'c')}</div>`
+               :`<div class="${cls.join(' ')}"${st} role="img" aria-label="Face-down card"><span class="back-mark" aria-hidden="true">${suitSVG('♠','back-suit')}</span></div>`;
 }
 function valTag(cards){if(!cards.length)return'';const {tot,soft}=hv(cards);return tot>21?`Bust, ${tot}`:(soft&&tot<21?`Soft ${tot}`:`${tot}`);}
 
@@ -589,23 +644,24 @@ function render(){
     let ctrl='';
     if(t.phase==='bet'){
       ctrl=`${t.lastNet!==null?`<p class="msg">Last round <b class="${t.lastNet>0?'pos':t.lastNet<0?'neg':''}">${sfmt(t.lastNet)}</b></p>`:''}
-      <div class="bet-heading"><div><span class="control-label">Your bet</span><strong class="bet-total">${fmt(t.betAmt)}</strong></div><button class="btn primary" onclick="deal(${t.i})" aria-label="Deal at table ${t.i+1}">Deal</button></div>
+      <div class="bet-heading"><div><span class="control-label">Your bet</span><strong class="bet-total">${fmt(t.betAmt)}</strong></div><button class="btn primary" onclick="deal(${t.i})" aria-label="Deal at table ${t.i+1}">${icon('deal')}<span>Deal</span></button></div>
       <div class="bet-stack" role="group" aria-label="Your bet ${fmt(t.betAmt)}. Click a chip to remove it">${chipStackHTML(getBetChips(t),true,t.i)}</div>
       <p class="bet-help">Click a chip in your stack to remove it.</p>
       <div class="pile-label">Add from the pile</div>
       <div class="chips" role="group" aria-label="Add chips to your bet">${CHIP_VALUES.map(value=>`<button type="button" class="chip pile-chip ${chipClass(value)}" onclick="addChip(${t.i},${value})" aria-label="Add ${fmt(value)} chip">${chipLabel(value)}</button>`).join('')}</div>`;
     } else if(t.phase==='insurance'){
       const cost=r2(t.hands[0].bet/2);
-      ctrl=`<p class="msg">Dealer shows an ace. Insurance costs ${fmt(cost)} and pays 2 to 1 against dealer blackjack.</p><div class="acts"><button class="btn primary" onclick="insure(${t.i},true)">Take insurance</button><button class="btn" onclick="insure(${t.i},false)">No insurance</button></div>`;
+      ctrl=`<p class="msg">Dealer shows an ace. Insurance costs ${fmt(cost)} and pays 2 to 1 against dealer blackjack.</p><div class="acts"><button class="btn primary" onclick="insure(${t.i},true)">${icon('insurance')}<span>Take insurance</span></button><button class="btn" onclick="insure(${t.i},false)">${icon('decline')}<span>No insurance</span></button></div>`;
     } else {
       const h=cur(t);
-      ctrl=`<p class="msg">${t.hands.length>1?`Hand ${t.active+1} of ${t.hands.length}: `:''}${valTag(h.cards)}. Your move.</p><div class="acts"><button class="btn primary" onclick="act(${t.i},'hit')">Hit</button><button class="btn" onclick="act(${t.i},'stand')">Stand</button>${canDouble(t)?`<button class="btn" onclick="act(${t.i},'double')">Double</button>`:''}${canSplit(t)?`<button class="btn" onclick="act(${t.i},'split')">Split</button>`:''}${canSurr(t)?`<button class="btn" onclick="act(${t.i},'surrender')">Surrender</button>`:''}</div>`;
+      ctrl=`<p class="msg">${t.hands.length>1?`Hand ${t.active+1} of ${t.hands.length}: `:''}${valTag(h.cards)}. Your move.</p><div class="acts"><button class="btn primary" onclick="act(${t.i},'hit')">${icon('hit')}<span>Hit</span></button><button class="btn" onclick="act(${t.i},'stand')">${icon('stand')}<span>Stand</span></button>${canDouble(t)?`<button class="btn" onclick="act(${t.i},'double')">${icon('double')}<span>Double</span></button>`:''}${canSplit(t)?`<button class="btn" onclick="act(${t.i},'split')">${icon('split')}<span>Split</span></button>`:''}${canSurr(t)?`<button class="btn" onclick="act(${t.i},'surrender')">${icon('surrender')}<span>Surrender</span></button>`:''}</div>`;
     }
     if(t.err)ctrl+=`<p class="err" role="alert">${t.err}</p>`;
-    const status=t.phase==='bet'?'Ready':t.phase==='insurance'?'Insurance':tt===t?'Your turn':'Waiting';
+    const status=t.phase==='bet'?'':t.phase==='insurance'?'Insurance':tt===t?'Your turn':'Waiting';
     const statusClass=tt===t&&t.phase!=='bet'?'turn':'';
+    const statusHTML=status?`<span class="status ${statusClass}"><i aria-hidden="true"></i>${status}</span>`:'';
     return `<section class="table${entering?' enter':''}${tt===t?' turn':''}" style="--table-index:${t.i}" aria-label="Table ${t.i+1}">
-      <div class="table-head"><div class="table-title"><span class="table-number">0${t.i+1}</span><h3>Table ${t.i+1}</h3></div><span class="status ${statusClass}"><i aria-hidden="true"></i>${status}</span></div>
+      <div class="table-head"><div class="table-title"><span class="table-number">0${t.i+1}</span><h3>Table ${t.i+1}</h3></div>${statusHTML}</div>
       <div class="felt">
         <div class="felt-top"><span>Dealer</span><span class="shoe" title="Cards left in the shoe; red mark is the cut card">${left} cards <span class="shoebar"><i style="width:${left/total*100}%"></i><u style="left:${t.cut/total*100}%"></u></span></span></div>
         <div class="zone dealer"><div class="cards">${dealerCards}</div><div class="tag">${dTag}</div></div>
@@ -627,7 +683,7 @@ function applyTheme(theme){
   document.documentElement.dataset.theme=theme;
   const dark=theme==='dark',button=document.getElementById('themeToggle');
   const themeColor=document.querySelector?document.querySelector('meta[name=theme-color]'):null;if(themeColor)themeColor.content=dark?'#000000':'#f5f5f7';
-  document.getElementById('themeIcon').textContent=dark?'☀':'☾';
+  /* Both symbols stay mounted so the moon and sun can morph without a flicker. */
   button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
   button.title=dark?'Switch to light mode':'Switch to dark mode';
   try{localStorage.setItem(THEME_KEY,theme);}catch(e){}
